@@ -1,0 +1,25 @@
+{
+  "nhanes_input_rows": 1552,
+  "prams_input_rows": 63055,
+  "combined_rows": 64607,
+  "rows_by_source": {
+    "prams": 63055,
+    "nhanes": 1552
+  },
+  "nhanes_risk_tiers": {
+    "Low": 1042,
+    "Moderate": 428,
+    "High": 82
+  },
+  "prams_topics": {
+    "Contraception - Postpartum": 26716,
+    "Tobacco Use": 12516,
+    "Pregnancy History": 6723,
+    "Morbidity - Maternal": 5994,
+    "Mental Health": 3552,
+    "Prenatal Care - Content": 2997,
+    "Preconception Morbidity": 2337,
+    "Maternal Health Care": 1776,
+    "Stress": 444
+  }
+}

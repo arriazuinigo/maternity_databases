@@ -1,0 +1,5 @@
+id,age,preeclampsia_hx,current_htn,diabetes_hx,bmi,total_cholesterol,hdl_cholesterol,risk_score,risk_tier,followup_months,gest_htn_hx,n_pregnancies,hdp_any
+P001,32,True,True,False,27,220,48,6,High,3,,,
+P002,28,,False,False,24,185,62,2,Low,12,True,,
+P003,44,True,True,True,33,255,42,10,High,3,,3.0,True
+P004,25,False,False,False,22,175,70,0,Low,12,,,

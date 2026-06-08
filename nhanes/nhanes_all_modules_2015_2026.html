@@ -1,0 +1,234 @@
+
+<h2 class="sr-only">NHANES complete module reference from 2015 to 2026, organised by cycle and category with HeartBloom relevance ratings</h2>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{padding:1rem 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.25rem}
+.tab{padding:6px 14px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);font-size:13px;cursor:pointer;background:var(--color-background-primary);color:var(--color-text-secondary);transition:all .15s}
+.tab.active{background:var(--color-background-info);color:var(--color-text-info);border-color:transparent;font-weight:500}
+.cycle-note{font-size:12px;color:var(--color-text-tertiary);margin-bottom:1rem;padding:8px 12px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-secondary)}
+.section{margin-bottom:1.25rem}
+.section-title{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--color-text-tertiary);margin-bottom:6px;padding-bottom:4px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px}
+.module{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:8px 10px;cursor:default;transition:border-color .15s}
+.module:hover{border-color:var(--color-border-secondary)}
+.module-name{font-size:13px;color:var(--color-text-primary);font-weight:500;margin-bottom:2px}
+.module-code{font-family:var(--font-mono);font-size:11px;color:var(--color-text-tertiary)}
+.stars{font-size:11px;float:right;margin-top:1px}
+.s3{color:#1D9E75}
+.s2{color:#EF9F27}
+.s1{color:#888780}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--color-text-secondary);margin-bottom:1rem;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:4px}
+.cycle-badge{display:inline-block;padding:2px 8px;border-radius:var(--border-radius-md);font-size:11px;margin-left:6px;background:var(--color-background-success);color:var(--color-text-success)}
+.na-badge{display:inline-block;padding:2px 8px;border-radius:var(--border-radius-md);font-size:11px;margin-left:6px;background:var(--color-background-secondary);color:var(--color-text-tertiary)}
+.warn-badge{display:inline-block;padding:2px 8px;border-radius:var(--border-radius-md);font-size:11px;margin-left:6px;background:var(--color-background-warning);color:var(--color-text-warning)}
+</style>
+
+<div class="wrap">
+<div class="tabs" id="tabs"></div>
+<div class="legend">
+  <span><span class="s3">●●●</span> Must have for HeartBloom</span>
+  <span><span class="s2">●●○</span> Should have</span>
+  <span><span class="s1">●○○</span> Optional / context</span>
+</div>
+<div id="content"></div>
+</div>
+
+<script>
+const CYCLES = {
+  "2015–2016": {
+    note: "Cycle I suffix. Full public release. ~10,000 participants. Urine collection extended to age 3+.",
+    available: true,
+    suffix: "I"
+  },
+  "2017–2018": {
+    note: "Cycle J suffix. Full public release. ~10,000 participants. Gold standard cycle for HeartBloom.",
+    available: true,
+    suffix: "J"
+  },
+  "2017–Mar 2020": {
+    note: "Combined pre-pandemic file (P_ prefix). Merges 2017–2018 and partial 2019–2020 for national representativeness. Use this for larger N.",
+    available: true,
+    suffix: "P"
+  },
+  "2021–2023": {
+    note: "COVID-modified design. Oversampling by race/income removed. ~7,000 screened households. Some modules dropped. Check availability per module.",
+    available: true,
+    suffix: "L"
+  },
+  "2025–2026": {
+    note: "In progress — questionnaire instruments and lab methods published, but NO data files released yet. Expected release: 2027.",
+    available: false,
+    suffix: "—"
+  }
+};
+
+const MODULES = {
+  "Demographics": [
+    {name:"Demographics & survey weights", code:"DEMO", stars:3, note:"Age, sex, race, income, education, weights"},
+  ],
+  "Examination": [
+    {name:"Blood pressure", code:"BPX", stars:3, note:"3 readings SBP/DBP"},
+    {name:"Body measures", code:"BMX", stars:3, note:"BMI, waist, height, weight"},
+    {name:"Cardiac fitness / physical activity monitor", code:"PAX", stars:2, note:"Accelerometer 7-day wear"},
+    {name:"Oral health examination", code:"OHX", stars:1, note:"Periodontal → CV inflammation proxy"},
+    {name:"Audiometry", code:"AUX", stars:1},
+    {name:"Vision", code:"VIX", stars:1},
+    {name:"Dual energy X-ray (DEXA)", code:"DXX", stars:1, note:"Body fat % — limited access"},
+    {name:"Muscle strength (grip)", code:"MGX", stars:1},
+    {name:"Spirometry", code:"SPX", stars:1},
+  ],
+  "Laboratory — Cardiometabolic (core)": [
+    {name:"Total cholesterol", code:"TCHOL", stars:3},
+    {name:"HDL cholesterol", code:"HDL", stars:3},
+    {name:"LDL & triglycerides", code:"TRIGLY", stars:3},
+    {name:"Plasma fasting glucose", code:"GLU", stars:3},
+    {name:"Glycohemoglobin (HbA1c)", code:"GHB", stars:3},
+    {name:"Standard biochemistry profile", code:"BIOPRO", stars:3, note:"Creatinine, eGFR, albumin, AST, ALT, uric acid, electrolytes"},
+    {name:"High-sensitivity CRP", code:"HSCRP", stars:3, note:"Systemic inflammation marker"},
+    {name:"Albumin & creatinine — urine", code:"ALB_CR", stars:3, note:"ACR — renal damage post-PE"},
+    {name:"Insulin", code:"INS", stars:2, note:"HOMA-IR derivable"},
+    {name:"Ferritin", code:"FERTIN", stars:2, note:"Iron status, preeclampsia link"},
+    {name:"Iron status — serum", code:"FETIB", stars:2, note:"Serum iron, TIBC, transferrin sat."},
+    {name:"Transferrin receptor", code:"TFR", stars:1},
+    {name:"Folate — RBC", code:"FOLATE", stars:1},
+    {name:"Folate forms — serum", code:"FOLFMS", stars:1},
+    {name:"Vitamin D", code:"VID", stars:2, note:"Low VitD linked to preeclampsia"},
+    {name:"Vitamin A, E & carotenoids", code:"VITAEC", stars:1},
+    {name:"Vitamin C", code:"VIC", stars:1},
+  ],
+  "Laboratory — Blood count & thyroid": [
+    {name:"Complete blood count (CBC)", code:"CBC", stars:2, note:"Platelets, haematocrit — PE pathophysiology"},
+    {name:"Thyroid — TSH (not in all cycles)", code:"THYROD", stars:2, note:"Postpartum thyroiditis → CV risk"},
+    {name:"Sex steroid hormones (surplus)", code:"SSTST", stars:2, note:"Testosterone, estradiol — hormonal modifiers"},
+  ],
+  "Laboratory — Infectious & other": [
+    {name:"Hepatitis A", code:"HEPA", stars:1},
+    {name:"Hepatitis B & D", code:"HEPBD", stars:1},
+    {name:"Hepatitis B surface antibody", code:"HEPB_S", stars:1},
+    {name:"Hepatitis C", code:"HEPC", stars:1},
+    {name:"Hepatitis E", code:"HEPE", stars:1},
+    {name:"HIV antibody", code:"HIV", stars:1},
+    {name:"Cytomegalovirus IgG/IgM", code:"CMV", stars:1},
+    {name:"Fasting questionnaire", code:"FASTQX", stars:2, note:"Fasting status required for lipid validity"},
+    {name:"Urine flow rate", code:"UCFLOW", stars:1},
+    {name:"Urine pregnancy test", code:"UCPREG", stars:2, note:"Cross-check current pregnancy at exam"},
+  ],
+  "Laboratory — Environmental exposures": [
+    {name:"Perfluoroalkyl substances (PFAS)", code:"PFAS", stars:2, note:"PFAS → HTN, metabolic syndrome"},
+    {name:"Lead, cadmium, mercury, selenium", code:"PBCD", stars:1},
+    {name:"Phthalates — urine", code:"PHTHTE", stars:1},
+    {name:"Personal care chemicals", code:"EPHPP", stars:1},
+    {name:"Organophosphates — urine", code:"OPD", stars:1},
+    {name:"Arsenic — urine", code:"UTAS", stars:1},
+    {name:"Cotinine — serum", code:"COT", stars:2, note:"Nicotine exposure, smoking proxy"},
+    {name:"Cotinine — urine", code:"UCOT", stars:2},
+    {name:"Iodine — urine", code:"UIO", stars:1},
+    {name:"Volatile organic compounds — blood", code:"VOCWB", stars:1},
+    {name:"Perchlorate, nitrate, thiocyanate", code:"PERNT", stars:1},
+  ],
+  "Questionnaire": [
+    {name:"Reproductive health", code:"RHQ", stars:3, note:"Pregnancies, preeclampsia, gest HTN, gest DM, OCP use, menopause"},
+    {name:"Blood pressure & cholesterol Q.", code:"BPQ", stars:3, note:"Dx history, medication use"},
+    {name:"Diabetes", code:"DIQ", stars:3, note:"Dx history, insulin, meds"},
+    {name:"Cardiovascular health", code:"CDQ", stars:3, note:"Chest pain, shortness of breath, CHD history"},
+    {name:"Smoking", code:"SMQ", stars:3, note:"Pack-years, current status — QRISK3 input"},
+    {name:"Alcohol use", code:"ALQ", stars:2, note:"Units per week — QRISK3 input"},
+    {name:"Physical activity", code:"PAQ", stars:2, note:"MET-minutes/week"},
+    {name:"Depression (PHQ-9)", code:"DPQ", stars:2, note:"Postpartum depression → CV risk"},
+    {name:"Sleep disorders", code:"SLQ", stars:2, note:"Duration, apnea — CV risk factor"},
+    {name:"Medical conditions", code:"MCQ", stars:2, note:"Stroke, heart attack, angina, thyroid history"},
+    {name:"Weight history", code:"WHQ", stars:2, note:"Gestational weight gain history"},
+    {name:"Kidney conditions", code:"KIQ", stars:2, note:"Kidney disease history"},
+    {name:"Dietary supplements & meds", code:"DSQ", stars:2, note:"OCP, aspirin, antihypertensives"},
+    {name:"Occupation", code:"OCQ", stars:1},
+    {name:"Social support", code:"SSQ", stars:1},
+    {name:"Insurance / health access", code:"HIQ", stars:1},
+    {name:"Housing", code:"HOQ", stars:1},
+    {name:"Drug use", code:"DUQ", stars:1},
+    {name:"Menstrual health", code:"RHQ (subset)", stars:2, note:"Cycle regularity, hormonal context"},
+    {name:"Oral health Q.", code:"OHQ", stars:1},
+    {name:"Hospital utilisation", code:"HUQ", stars:1},
+  ],
+  "Dietary": [
+    {name:"24h dietary recall — day 1", code:"DR1TOT", stars:2, note:"Sodium, saturated fat, calories — HTN drivers"},
+    {name:"24h dietary recall — day 2", code:"DR2TOT", stars:1},
+    {name:"Individual foods — day 1", code:"DR1IFF", stars:1},
+    {name:"Dietary supplement use (30d)", code:"DSQTOT", stars:1},
+    {name:"Dietary supplement ingredients", code:"DSQIDS", stars:1},
+  ]
+};
+
+const MODULE_AVAILABILITY = {
+  "2015–2016": {dropped: [], renamed: []},
+  "2017–2018": {dropped: [], renamed: []},
+  "2017–Mar 2020": {dropped: ["AUX","VIX","MGX","SPX"], renamed: [], note:"P_ prefix replaces cycle suffix"},
+  "2021–2023": {dropped: ["PAX","AUX","VIX","MGX","SPX","DUQ","SSQ","THYROD","INS","CMV","HEPE"], renamed: [], note:"COVID sampling modifications"},
+  "2025–2026": {dropped: ["ALL"], renamed: [], note:"No data files released yet"}
+};
+
+const tabsEl = document.getElementById("tabs");
+const contentEl = document.getElementById("content");
+let activeCycle = "2017–2018";
+
+function renderTabs() {
+  tabsEl.innerHTML = Object.keys(CYCLES).map(c =>
+    `<button class="tab${c===activeCycle?" active":""}" onclick="setCycle('${c}')">${c}</button>`
+  ).join("");
+}
+
+function setCycle(c) {
+  activeCycle = c;
+  renderTabs();
+  renderContent();
+}
+
+function starsHtml(n) {
+  const filled = "●".repeat(n);
+  const empty = "○".repeat(3-n);
+  const cls = n===3?"s3":n===2?"s2":"s1";
+  return `<span class="stars ${cls}">${filled}${empty}</span>`;
+}
+
+function renderContent() {
+  const cycle = CYCLES[activeCycle];
+  const avail = MODULE_AVAILABILITY[activeCycle];
+  
+  let html = `<div class="cycle-note">${cycle.note}</div>`;
+  
+  if (!cycle.available) {
+    html += `<div style="padding:2rem;text-align:center;color:var(--color-text-secondary);font-size:14px;">
+      <i class="ti ti-clock" style="font-size:32px;display:block;margin-bottom:8px;opacity:.4" aria-hidden="true"></i>
+      No data files released yet for this cycle. Check back in 2027.
+    </div>`;
+    contentEl.innerHTML = html;
+    return;
+  }
+
+  const allDropped = avail.dropped.includes("ALL");
+
+  for (const [section, modules] of Object.entries(MODULES)) {
+    html += `<div class="section"><div class="section-title">${section}</div><div class="grid">`;
+    for (const m of modules) {
+      const isDropped = allDropped || avail.dropped.includes(m.code);
+      const badge = isDropped
+        ? `<span class="na-badge">not in cycle</span>`
+        : `<span class="cycle-badge">${cycle.suffix}_${m.code.split(" ")[0]}</span>`;
+      const tooltip = m.note ? `title="${m.note}"` : "";
+      html += `<div class="module" ${tooltip}>
+        <div class="module-name">${starsHtml(m.stars)} ${m.name}</div>
+        <div class="module-code">${badge}</div>
+      </div>`;
+    }
+    html += `</div></div>`;
+  }
+
+  contentEl.innerHTML = html;
+}
+
+renderTabs();
+renderContent();
+</script>

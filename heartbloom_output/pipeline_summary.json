@@ -1,0 +1,115 @@
+{
+  "nhanes": {
+    "total_women_with_pregnancy_hx": 1552,
+    "hdp_any_n": 195,
+    "hdp_any_pct": 12.6,
+    "preeclampsia_n": 8,
+    "preeclampsia_pct": 0.5,
+    "gest_htn_n": 189,
+    "gest_htn_pct": 12.2,
+    "risk_tier_counts": {
+      "Low": 1042,
+      "Moderate": 428,
+      "High": 82
+    },
+    "mean_markers_by_hdp": {
+      "mean_sbp": {
+        "0": 112.26,
+        "1": 113.59
+      },
+      "mean_dbp": {
+        "0": 67.85,
+        "1": 70.53
+      },
+      "LBXTC": {
+        "0": 173.45,
+        "1": 181.12
+      },
+      "LBDHDD": {
+        "0": 55.81,
+        "1": 55.6
+      },
+      "BMXBMI": {
+        "0": 28.61,
+        "1": 30.52
+      },
+      "risk_score": {
+        "0": 1.61,
+        "1": 4.28
+      }
+    }
+  },
+  "prams": {
+    "by_topic": {
+      "Contraception - Postpartum": {
+        "count": 22316,
+        "mean_pct": 413.59,
+        "min_pct": 0.1,
+        "max_pct": 30888.0
+      },
+      "Maternal Health Care": {
+        "count": 1708,
+        "mean_pct": 204.23,
+        "min_pct": 1.7,
+        "max_pct": 17041.0
+      },
+      "Mental Health": {
+        "count": 3408,
+        "mean_pct": 209.09,
+        "min_pct": 1.1,
+        "max_pct": 30997.0
+      },
+      "Morbidity - Maternal": {
+        "count": 5746,
+        "mean_pct": 52.66,
+        "min_pct": 0.0,
+        "max_pct": 3101.0
+      },
+      "Preconception Morbidity": {
+        "count": 2241,
+        "mean_pct": 336.67,
+        "min_pct": 0.1,
+        "max_pct": 23686.0
+      },
+      "Pregnancy History": {
+        "count": 6237,
+        "mean_pct": 118.59,
+        "min_pct": 0.1,
+        "max_pct": 17748.0
+      },
+      "Prenatal Care - Content": {
+        "count": 2873,
+        "mean_pct": 57.16,
+        "min_pct": 1.1,
+        "max_pct": 3420.0
+      },
+      "Stress": {
+        "count": 430,
+        "mean_pct": 1323.13,
+        "min_pct": 2.5,
+        "max_pct": 32279.0
+      },
+      "Tobacco Use": {
+        "count": 11896,
+        "mean_pct": 25.1,
+        "min_pct": 0.1,
+        "max_pct": 3033.0
+      }
+    },
+    "trend_by_year": {
+      "2011": 230.75
+    },
+    "top10_states_mean_pct": {
+      "PRAMS Total": 2432.14,
+      "CO": 150.28,
+      "OK": 147.1,
+      "OR": 145.04,
+      "NE": 142.32,
+      "MA": 133.69,
+      "GA": 130.94,
+      "MI": 127.78,
+      "WV": 127.49,
+      "UT": 123.7
+    }
+  }
+}

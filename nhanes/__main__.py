@@ -1,0 +1,45 @@
+"""Run the NHANES-only HeartBloom pipeline."""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+from analysis import analyse_nhanes, plot_nhanes
+from nhanes import build_nhanes
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Run NHANES processing only")
+    parser.add_argument(
+        "--cycles",
+        nargs="+",
+        default=["2017-2018"],
+        help="NHANES cycles to download",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=Path("heartbloom_output"),
+        help="Output directory",
+    )
+    parser.add_argument("--no-plots", action="store_true", help="Skip charts")
+    args = parser.parse_args()
+
+    args.output_dir.mkdir(exist_ok=True)
+    df = build_nhanes(cycles=args.cycles)
+    stats = analyse_nhanes(df)
+    df.to_csv(args.output_dir / "nhanes_processed.csv", index=False)
+    df[df["risk_tier"] == "High"].to_csv(args.output_dir / "nhanes_high_risk.csv", index=False)
+
+    print("\nNHANES Summary")
+    print(f"  Women with pregnancy history : {stats['total_women_with_pregnancy_hx']:,}")
+    print(f"  Any HDP                      : {stats['hdp_any_n']:,} ({stats['hdp_any_pct']}%)")
+    print(f"  Risk tiers                   : {stats['risk_tier_counts']}")
+
+    if not args.no_plots:
+        plot_nhanes(df, args.output_dir)
+
+
+if __name__ == "__main__":
+    main()
