@@ -76,9 +76,16 @@ def build_nhanes_comparison(
     for cycle, group in df.groupby("cycle", dropna=False):
         year_start, year_end = _cycle_years(str(cycle))
         total = len(group)
-        hdp_n = int(group.get("hdp_any", pd.Series(dtype=float)).fillna(0).sum())
-        preeclampsia_n = int(group.get("preeclampsia_hx", pd.Series(dtype=float)).fillna(0).sum())
-        gest_htn_n = int(group.get("gest_htn_hx", pd.Series(dtype=float)).fillna(0).sum())
+        gest_dm_n = int(group.get("gest_dm_hx", pd.Series(dtype=float)).fillna(0).sum())
+        current_htn_n = int(group.get("current_htn", pd.Series(dtype=float)).fillna(0).sum())
+        obese_n = int(group.get("obese", pd.Series(dtype=float)).fillna(0).sum())
+        dyslipidemia_n = int(group.get("dyslipidemia", pd.Series(dtype=float)).fillna(0).sum())
+        elevated_hr_n = int(
+            group.get("elevated_heart_rate", pd.Series(dtype=float)).fillna(0).sum()
+        )
+        recent_postpartum_n = int(
+            group.get("recent_postpartum_12mo", pd.Series(dtype=float)).fillna(0).sum()
+        )
 
         base = {
             "source": "NHANES",
@@ -93,20 +100,30 @@ def build_nhanes_comparison(
         }
 
         metrics = [
-            ("HDP history", "prevalence", _percent(hdp_n, total), "%", hdp_n),
-            ("Preeclampsia history", "prevalence", _percent(preeclampsia_n, total), "%", preeclampsia_n),
             (
-                "Gestational hypertension history",
+                "Recent postpartum <=12 months",
                 "prevalence",
-                _percent(gest_htn_n, total),
+                _percent(recent_postpartum_n, total),
                 "%",
-                gest_htn_n,
+                recent_postpartum_n,
             ),
+            ("Gestational diabetes history", "prevalence", _percent(gest_dm_n, total), "%", gest_dm_n),
+            ("Current hypertension", "prevalence", _percent(current_htn_n, total), "%", current_htn_n),
+            ("Obesity", "prevalence", _percent(obese_n, total), "%", obese_n),
+            ("Dyslipidemia", "prevalence", _percent(dyslipidemia_n, total), "%", dyslipidemia_n),
+            ("Elevated heart rate >100 bpm", "prevalence", _percent(elevated_hr_n, total), "%", elevated_hr_n),
             ("Risk score", "mean", round(group["risk_score"].mean(), 2), "score", None),
             ("Age", "mean", round(group["RIDAGEYR"].mean(), 2), "years", None),
             ("BMI", "mean", round(group["BMXBMI"].mean(), 2), "kg/m2", None),
-            ("Systolic BP", "mean", round(group["mean_sbp"].mean(), 2), "mmHg", None),
-            ("Diastolic BP", "mean", round(group["mean_dbp"].mean(), 2), "mmHg", None),
+            ("Systolic BP", "low", round(group["systolic_bp_low"].min(), 2), "mmHg", None),
+            ("Systolic BP", "average", round(group["systolic_bp_mean"].mean(), 2), "mmHg", None),
+            ("Systolic BP", "high", round(group["systolic_bp_high"].max(), 2), "mmHg", None),
+            ("Diastolic BP", "low", round(group["diastolic_bp_low"].min(), 2), "mmHg", None),
+            ("Diastolic BP", "average", round(group["diastolic_bp_mean"].mean(), 2), "mmHg", None),
+            ("Diastolic BP", "high", round(group["diastolic_bp_high"].max(), 2), "mmHg", None),
+            ("Heart rate", "low", round(group["heart_rate_bpm_low"].min(), 2), "bpm", None),
+            ("Heart rate", "average", round(group["heart_rate_bpm_mean"].mean(), 2), "bpm", None),
+            ("Heart rate", "high", round(group["heart_rate_bpm_high"].max(), 2), "bpm", None),
         ]
 
         for phenotype, measure, value, unit, n_cases in metrics:
@@ -118,7 +135,11 @@ def build_nhanes_comparison(
                     "value": value,
                     "value_unit": unit,
                     "n_cases": n_cases,
-                    "notes": "Derived from NHANES modules merged by SEQN.",
+                    "notes": (
+                        "Derived from NHANES modules merged by SEQN. "
+                        "Preeclampsia and gestational hypertension history are unavailable "
+                        "in the current NHANES extract."
+                    ),
                 }
             )
 

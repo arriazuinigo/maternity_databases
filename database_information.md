@@ -35,12 +35,13 @@ It has person-level rows. Each row is an individual respondent. For HeartBloom, 
 ```text
 RIDAGEYR      age
 RIAGENDR      sex
-RHQ031        ever pregnant
-RHQ197        preeclampsia history
-RHQ171        gestational hypertension history
-RHQ074        gestational diabetes history
+RHQ131        ever pregnant
+RHQ162        gestational diabetes history
+RHQ197        months since having baby, postpartum timing proxy
 BPXSY*        systolic blood pressure readings
 BPXDI*        diastolic blood pressure readings
+BPXPLS/BPXOPLS* pulse / heart rate in beats per minute
+BPQ050A       currently taking prescribed medicine for high blood pressure
 LBXTC         total cholesterol
 LBDHDD        HDL cholesterol
 BMXBMI        BMI
@@ -57,12 +58,16 @@ heartbloom_output/nhanes_processed.csv
 adds derived HeartBloom fields:
 
 ```text
-preeclampsia_hx
-gest_htn_hx
+pregnancy_history
 gest_dm_hx
-hdp_any
+months_since_delivery
+recent_postpartum_12mo
 mean_sbp
 mean_dbp
+systolic_bp_low / systolic_bp_mean / systolic_bp_high
+diastolic_bp_low / diastolic_bp_mean / diastolic_bp_high
+heart_rate_bpm_low / heart_rate_bpm_mean / heart_rate_bpm_high
+elevated_heart_rate
 current_htn
 diabetes_hx
 obese
@@ -75,11 +80,12 @@ Useful for:
 
 ```text
 building the clinical risk score
-testing how pregnancy hypertension history relates to current BP, BMI, cholesterol
+testing how current BP, BMI, cholesterol, diabetes, gestational diabetes, and age contribute to a general CVD risk prototype
+including elevated heart rate as a low-weight supporting signal when average pulse is >100 bpm
 stratifying people into Low / Moderate / High risk
 ```
 
-Main limitation: NHANES is cross-sectional and not specifically a postpartum cohort. It can support exploratory modeling, not final clinical validation.
+Main limitation: NHANES is cross-sectional and not specifically a postpartum cohort. The current public NHANES extract does not directly measure preeclampsia or gestational hypertension history, so it can support exploratory CVD risk modeling but not final HDP-specific validation.
 
 **PRAMS**
 
@@ -165,7 +171,7 @@ Yes, but only in a layered comparison table.
 The correct combined interpretation is:
 
 ```text
-NHANES tells you: individual clinical risk markers
+NHANES tells you: individual clinical risk markers among adult women with pregnancy history
 PRAMS tells you: postpartum population/context indicators
 FinnGen tells you: genetic association evidence for HDP phenotypes
 ```
@@ -179,8 +185,8 @@ comparison/all_databases_comparison.csv
 is useful for comparing evidence across sources, for example:
 
 ```text
-Phenotype: Preeclampsia / HDP
-NHANES: prevalence and clinical markers among women with pregnancy history
+Phenotype: pregnancy-related cardiovascular risk
+NHANES: clinical markers among adult women with pregnancy history
 PRAMS: postpartum care/context indicators relevant to follow-up
 FinnGen: GWAS endpoint case counts and phenotype definitions
 ```
@@ -238,10 +244,10 @@ finngen/raw/finngen_raw_manifest_2015_2026.csv
 
 **My Recommendation**
 
-Use NHANES as the core MVP dataset.
+Use NHANES as the core MVP dataset for general clinical CVD risk markers.
 
 Use PRAMS to describe postpartum care/public-health context.
 
 Use FinnGen as supporting genetic evidence, not as a risk-score input yet.
 
-So yes, combine them for comparison and evidence mapping. Do not combine them as one flat patient-level ML training table.
+So yes, combine them for comparison and evidence mapping. Do not combine them as one flat patient-level ML training table, and do not claim NHANES currently validates preeclampsia or gestational hypertension history.

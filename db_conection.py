@@ -67,16 +67,26 @@ def run_nhanes(cycles: list[str], no_plots: bool = False) -> tuple[object, dict]
     stats = analyse_nhanes(nhanes_df)
 
     print("\nNHANES Summary")
-    print(f"  Women with pregnancy history : {stats['total_women_with_pregnancy_hx']:,}")
-    print(f"  Any HDP                      : {stats['hdp_any_n']:,} ({stats['hdp_any_pct']}%)")
     print(
-        f"  Preeclampsia history         : "
-        f"{stats['preeclampsia_n']:,} ({stats['preeclampsia_pct']}%)"
+        f"  Adult women with pregnancy hx: "
+        f"{stats['total_adult_women_with_pregnancy_hx']:,}"
     )
     print(
-        f"  Gestational hypertension     : "
-        f"{stats['gest_htn_n']:,} ({stats['gest_htn_pct']}%)"
+        f"  Recent postpartum <=12 mo    : "
+        f"{stats['recent_postpartum_12mo_n']:,} ({stats['recent_postpartum_12mo_pct']}%)"
     )
+    print(
+        f"  Gestational diabetes history : "
+        f"{stats['gest_dm_n']:,} ({stats['gest_dm_pct']}%)"
+    )
+    print(f"  Current hypertension         : {stats['current_htn_n']:,} ({stats['current_htn_pct']}%)")
+    print(f"  Obesity                      : {stats['obese_n']:,} ({stats['obese_pct']}%)")
+    print(f"  Dyslipidemia                 : {stats['dyslipidemia_n']:,} ({stats['dyslipidemia_pct']}%)")
+    print(
+        f"  Elevated heart rate >100 bpm : "
+        f"{stats['elevated_heart_rate_n']:,} ({stats['elevated_heart_rate_pct']}%)"
+    )
+    print(f"  HDP history availability     : not available in current NHANES extract")
     print(f"  Risk tiers                   : {stats['risk_tier_counts']}")
 
     nhanes_path = OUT / "nhanes_processed.csv"

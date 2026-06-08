@@ -92,9 +92,29 @@ NHANES_KEEP = {
         "SDMVPSU",
         "SDMVSTRA",
     ],
-    "repro": ["SEQN", "RHQ031", "RHQ160", "RHQ197", "RHQ171", "RHQ074"],
-    "bpq": ["SEQN", "BPQ020", "BPQ030", "BPQ040A"],
-    "bpx": ["SEQN", "BPXSY1", "BPXDI1", "BPXSY2", "BPXDI2", "BPXSY3", "BPXDI3"],
+    "repro": ["SEQN", "RHQ131", "RHQ160", "RHQ162", "RHQ171", "RHQ197"],
+    "bpq": ["SEQN", "BPQ020", "BPQ030", "BPQ040A", "BPQ050A"],
+    "bpx": [
+        "SEQN",
+        "BPXSY1",
+        "BPXDI1",
+        "BPXSY2",
+        "BPXDI2",
+        "BPXSY3",
+        "BPXDI3",
+        "BPXSY4",
+        "BPXDI4",
+        "BPXPLS",
+        "BPXOSY1",
+        "BPXODI1",
+        "BPXOSY2",
+        "BPXODI2",
+        "BPXOSY3",
+        "BPXODI3",
+        "BPXOPLS1",
+        "BPXOPLS2",
+        "BPXOPLS3",
+    ],
     "tchol": ["SEQN", "LBXTC"],
     "hdl": ["SEQN", "LBDHDD"],
     "diq": ["SEQN", "DIQ010"],
@@ -207,6 +227,31 @@ def _recode_missing(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+def _yes_flag(df: pd.DataFrame, col: str) -> pd.Series:
+    """Return nullable yes/no flag where NHANES code 1 means yes."""
+    if col not in df.columns:
+        return pd.Series(pd.NA, index=df.index, dtype="Int64")
+    return (df[col] == 1).astype("Int64")
+
+
+def _present_cols(df: pd.DataFrame, cols: list[str]) -> list[str]:
+    return [col for col in cols if col in df.columns]
+
+
+def _measurement_summary(df: pd.DataFrame, cols: list[str], prefix: str) -> None:
+    present = _present_cols(df, cols)
+    if not present:
+        df[f"{prefix}_low"] = np.nan
+        df[f"{prefix}_mean"] = np.nan
+        df[f"{prefix}_high"] = np.nan
+        return
+
+    values = df[present]
+    df[f"{prefix}_low"] = values.min(axis=1)
+    df[f"{prefix}_mean"] = values.mean(axis=1)
+    df[f"{prefix}_high"] = values.max(axis=1)
+
+
 def build_nhanes(cycles: list[str] | None = None) -> pd.DataFrame:
     """
     Download, merge, and clean NHANES data for the requested cycles.
@@ -248,25 +293,65 @@ def build_nhanes(cycles: list[str] | None = None) -> pd.DataFrame:
         raise RuntimeError("No NHANES data could be downloaded.")
 
     df = pd.concat(all_cycles, ignore_index=True)
-    df = df[(df["RIAGENDR"] == 2) & (df["RHQ031"] == 1)].copy()
-    print(f"\nNHANES: {len(df):,} female respondents with pregnancy history")
+    df["pregnancy_history"] = _yes_flag(df, "RHQ131")
+    df = df[
+        (df["RIAGENDR"] == 2)
+        & (df["RIDAGEYR"] >= 20)
+        & (df["pregnancy_history"] == 1)
+    ].copy()
+    print(f"\nNHANES: {len(df):,} adult female respondents with pregnancy history")
 
-    df["preeclampsia_hx"] = (df.get("RHQ197", pd.Series(dtype=float)) == 1).astype(int)
-    df["gest_htn_hx"] = (df.get("RHQ171", pd.Series(dtype=float)) == 1).astype(int)
-    df["gest_dm_hx"] = (df.get("RHQ074", pd.Series(dtype=float)) == 1).astype(int)
-    df["hdp_any"] = ((df["preeclampsia_hx"] == 1) | (df["gest_htn_hx"] == 1)).astype(int)
+    df["live_birth_count"] = df.get("RHQ171", pd.Series(pd.NA, index=df.index))
+    df["months_since_delivery"] = df.get("RHQ197", pd.Series(pd.NA, index=df.index))
+    df["recent_postpartum_12mo"] = (
+        df["months_since_delivery"].notna() & (df["months_since_delivery"] <= 12)
+    ).astype("Int64")
 
-    sbp_cols = [col for col in ["BPXSY1", "BPXSY2", "BPXSY3"] if col in df.columns]
-    dbp_cols = [col for col in ["BPXDI1", "BPXDI2", "BPXDI3"] if col in df.columns]
-    df["mean_sbp"] = df[sbp_cols].mean(axis=1) if sbp_cols else np.nan
-    df["mean_dbp"] = df[dbp_cols].mean(axis=1) if dbp_cols else np.nan
+    df["gest_dm_hx"] = _yes_flag(df, "RHQ162")
+
+    # These HDP fields are clinically important, but the downloaded public
+    # NHANES RHQ columns do not directly measure them.
+    df["preeclampsia_hx"] = pd.Series(pd.NA, index=df.index, dtype="Int64")
+    df["gest_htn_hx"] = pd.Series(pd.NA, index=df.index, dtype="Int64")
+    df["hdp_any"] = pd.Series(pd.NA, index=df.index, dtype="Int64")
+    df["preeclampsia_hx_source"] = "not_available_in_current_nhanes_extract"
+    df["gest_htn_hx_source"] = "not_available_in_current_nhanes_extract"
+
+    _measurement_summary(
+        df,
+        ["BPXSY1", "BPXSY2", "BPXSY3", "BPXSY4", "BPXOSY1", "BPXOSY2", "BPXOSY3"],
+        "systolic_bp",
+    )
+    _measurement_summary(
+        df,
+        ["BPXDI1", "BPXDI2", "BPXDI3", "BPXDI4", "BPXODI1", "BPXODI2", "BPXODI3"],
+        "diastolic_bp",
+    )
+    _measurement_summary(df, ["BPXPLS", "BPXOPLS1", "BPXOPLS2", "BPXOPLS3"], "heart_rate_bpm")
+    df["elevated_heart_rate"] = (df["heart_rate_bpm_mean"] > 100).fillna(False).astype(int)
+
+    df["mean_sbp"] = df["systolic_bp_mean"]
+    df["mean_dbp"] = df["diastolic_bp_mean"]
+
+    if "BPQ050A" in df.columns:
+        bp_med_col = "BPQ050A"
+    elif "BPQ040A" in df.columns:
+        bp_med_col = "BPQ040A"
+    else:
+        bp_med_col = None
+    df["hbp_medication_current"] = (
+        (df[bp_med_col] == 1).astype("Int64")
+        if bp_med_col
+        else pd.Series(pd.NA, index=df.index, dtype="Int64")
+    )
+    df["hbp_medication_source"] = bp_med_col or "not_available"
 
     df["current_htn"] = (
         (df["mean_sbp"] >= 130)
         | (df["mean_dbp"] >= 80)
-        | (df.get("BPQ040A", pd.Series(dtype=float)) == 1)
+        | (df["hbp_medication_current"] == 1)
     ).astype(int)
-    df["diabetes_hx"] = (df.get("DIQ010", pd.Series(dtype=float)) == 1).astype(int)
+    df["diabetes_hx"] = _yes_flag(df, "DIQ010").fillna(0).astype(int)
     df["obese"] = (df.get("BMXBMI", pd.Series(dtype=float)) >= 30).astype(int)
     df["dyslipidemia"] = (
         (df.get("LBXTC", pd.Series(dtype=float)) >= 240)
@@ -274,13 +359,12 @@ def build_nhanes(cycles: list[str] | None = None) -> pd.DataFrame:
     ).astype(int)
 
     df["risk_score"] = (
-        df["preeclampsia_hx"] * 3
-        + df["gest_htn_hx"] * 2
-        + df["current_htn"] * 2
+        df["current_htn"] * 2
         + df["diabetes_hx"] * 1
-        + df["gest_dm_hx"] * 1
+        + df["gest_dm_hx"].fillna(0).astype(int) * 1
         + df["dyslipidemia"] * 1
         + df["obese"] * 1
+        + df["elevated_heart_rate"] * 1
         + (df["RIDAGEYR"].between(35, 44)).astype(int) * 1
         + (df["RIDAGEYR"] >= 45).astype(int) * 2
     )

@@ -87,25 +87,64 @@ def score_patients(patients: list[dict]) -> pd.DataFrame:
 def analyse_nhanes(df: pd.DataFrame) -> dict:
     """Compute summary statistics for the processed NHANES dataset."""
     total = len(df)
-    hdp_n = df["hdp_any"].sum()
-    preeclampsia_n = df["preeclampsia_hx"].sum()
-    gest_htn_n = df["gest_htn_hx"].sum()
+    gest_dm_n = df["gest_dm_hx"].fillna(0).sum() if "gest_dm_hx" in df.columns else 0
+    current_htn_n = df["current_htn"].sum() if "current_htn" in df.columns else 0
+    diabetes_n = df["diabetes_hx"].sum() if "diabetes_hx" in df.columns else 0
+    obese_n = df["obese"].sum() if "obese" in df.columns else 0
+    dyslipidemia_n = df["dyslipidemia"].sum() if "dyslipidemia" in df.columns else 0
+    elevated_hr_n = (
+        df["elevated_heart_rate"].sum()
+        if "elevated_heart_rate" in df.columns
+        else 0
+    )
+    recent_postpartum_n = (
+        df["recent_postpartum_12mo"].fillna(0).sum()
+        if "recent_postpartum_12mo" in df.columns
+        else 0
+    )
     tier_counts = df["risk_tier"].value_counts().to_dict()
 
-    markers = ["mean_sbp", "mean_dbp", "LBXTC", "LBDHDD", "BMXBMI", "risk_score"]
+    markers = [
+        "mean_sbp",
+        "mean_dbp",
+        "heart_rate_bpm_mean",
+        "LBXTC",
+        "LBDHDD",
+        "BMXBMI",
+        "risk_score",
+    ]
     present = [marker for marker in markers if marker in df.columns]
-    comparison = df.groupby("hdp_any")[present].mean().round(2).to_dict()
+    comparison = (
+        df.groupby("risk_tier", observed=True)[present].mean().round(2).to_dict()
+        if present and "risk_tier" in df.columns
+        else {}
+    )
 
     return {
-        "total_women_with_pregnancy_hx": int(total),
-        "hdp_any_n": int(hdp_n),
-        "hdp_any_pct": round(hdp_n / total * 100, 1) if total else 0,
-        "preeclampsia_n": int(preeclampsia_n),
-        "preeclampsia_pct": round(preeclampsia_n / total * 100, 1) if total else 0,
-        "gest_htn_n": int(gest_htn_n),
-        "gest_htn_pct": round(gest_htn_n / total * 100, 1) if total else 0,
+        "total_adult_women_with_pregnancy_hx": int(total),
+        "recent_postpartum_12mo_n": int(recent_postpartum_n),
+        "recent_postpartum_12mo_pct": round(recent_postpartum_n / total * 100, 1) if total else 0,
+        "gest_dm_n": int(gest_dm_n),
+        "gest_dm_pct": round(gest_dm_n / total * 100, 1) if total else 0,
+        "current_htn_n": int(current_htn_n),
+        "current_htn_pct": round(current_htn_n / total * 100, 1) if total else 0,
+        "diabetes_n": int(diabetes_n),
+        "diabetes_pct": round(diabetes_n / total * 100, 1) if total else 0,
+        "obese_n": int(obese_n),
+        "obese_pct": round(obese_n / total * 100, 1) if total else 0,
+        "dyslipidemia_n": int(dyslipidemia_n),
+        "dyslipidemia_pct": round(dyslipidemia_n / total * 100, 1) if total else 0,
+        "elevated_heart_rate_n": int(elevated_hr_n),
+        "elevated_heart_rate_pct": round(elevated_hr_n / total * 100, 1) if total else 0,
+        "hdp_history_available": False,
+        "preeclampsia_available": False,
+        "gest_htn_available": False,
+        "hdp_note": (
+            "Preeclampsia and gestational hypertension history are not directly "
+            "available in the current public NHANES extract."
+        ),
         "risk_tier_counts": {str(key): int(value) for key, value in tier_counts.items()},
-        "mean_markers_by_hdp": comparison,
+        "mean_markers_by_risk_tier": comparison,
     }
 
 
@@ -179,7 +218,7 @@ def plot_nhanes(df: pd.DataFrame, out_dir: Path) -> None:
     palette = {"Low": "#1D9E75", "Moderate": "#EF9F27", "High": "#D85A30"}
     fig, axes = plt.subplots(2, 2, figsize=(12, 9))
     fig.suptitle(
-        "HeartBloom - NHANES Postpartum CV Risk Dashboard",
+        "HeartBloom - NHANES Pregnancy History CV Risk Dashboard",
         fontsize=14,
         fontweight="bold",
         y=0.98,
@@ -200,15 +239,16 @@ def plot_nhanes(df: pd.DataFrame, out_dir: Path) -> None:
 
     ax = axes[0, 1]
     if "mean_sbp" in df.columns:
-        grouped = df.groupby("hdp_any")["mean_sbp"].mean()
+        grouped = df.groupby("risk_tier", observed=True)["mean_sbp"].mean()
+        grouped = grouped.reindex(["Low", "Moderate", "High"])
         bars = ax.bar(
-            ["No HDP", "HDP history"],
-            [grouped.get(0, 0), grouped.get(1, 0)],
-            color=["#9FE1CB", "#F5C4B3"],
-            width=0.4,
+            grouped.index,
+            grouped.values,
+            color=[palette[tier] for tier in grouped.index],
+            width=0.5,
         )
         ax.bar_label(bars, fmt="%.1f", padding=3, fontsize=10)
-        ax.set_title("Mean systolic BP by HDP status")
+        ax.set_title("Mean systolic BP by risk tier")
         ax.set_ylabel("mmHg")
         ax.axhline(130, linestyle="--", color="#D85A30", linewidth=0.8, label="AHA 130")
         ax.legend(fontsize=8)
@@ -231,17 +271,17 @@ def plot_nhanes(df: pd.DataFrame, out_dir: Path) -> None:
     ax.spines[["top", "right"]].set_visible(False)
 
     ax = axes[1, 1]
-    if "RIDAGEYR" in df.columns:
+    if "RIDAGEYR" in df.columns and "gest_dm_hx" in df.columns:
         df = df.copy()
         df["age_group"] = pd.cut(
             df["RIDAGEYR"],
             bins=[17, 24, 34, 44, 100],
             labels=["18-24", "25-34", "35-44", "45+"],
         )
-        prevalence = df.groupby("age_group", observed=True)["hdp_any"].mean() * 100
+        prevalence = df.groupby("age_group", observed=True)["gest_dm_hx"].mean() * 100
         ax.bar(prevalence.index.astype(str), prevalence.values, color="#AFA9EC", width=0.5)
         ax.yaxis.set_major_formatter(mticker.PercentFormatter())
-        ax.set_title("HDP prevalence by age group")
+        ax.set_title("Gestational diabetes history by age group")
         ax.set_ylabel("Prevalence (%)")
         ax.spines[["top", "right"]].set_visible(False)
 

@@ -13,3 +13,27 @@
 
 
 
+I updated [risk_score.md](/Users/arriazui/Downloads/master/maternity_databases/risk_score.md:1) with a full table explaining each risk-score element, the raw NHANES column used, its meaning, the scoring rule, points, and whether it is valid.
+
+Important finding: the current index has a few incorrect reproductive-variable mappings. Specifically:
+
+```text
+RHQ197 is months since having baby, not preeclampsia.
+RHQ171 is number of deliveries with live birth, not gestational hypertension.
+RHQ074 is infertility attempt history, not gestational diabetes.
+RHQ031 is regular periods in past 12 months, not ever pregnant.
+```
+
+So the current NHANES score is useful as a general CVD prototype using BP, BMI, cholesterol, age, and diabetes, but it should not yet be described as a valid preeclampsia / gestational-hypertension risk score until we fix those mappings.
+
+The doc now includes a recommended corrected configuration:
+
+```text
+Use RHQ131 for ever pregnant.
+Use RHQ162 for gestational diabetes.
+Use RHQ197 only as postpartum timing.
+Remove or mark preeclampsia / gestational hypertension as unavailable in NHANES unless another validated source is added.
+Use BPQ050A if available for current HBP medication.
+```
+
+I verified this against the official NHANES codebooks: [RHQ_J](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/RHQ_J.htm), [BPQ_J](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BPQ_J.htm), [BPX_J](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BPX_J.htm), [TCHOL_J](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/TCHOL_J.htm), [HDL_J](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/HDL_J.htm), [DIQ_J](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DIQ_J.htm), and [BMX_J](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BMX_J.htm).
