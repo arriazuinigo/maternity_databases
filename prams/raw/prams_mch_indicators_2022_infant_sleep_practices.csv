@@ -1,0 +1,42 @@
+prams_year,source_sheet,Infant Sleep Practices,Unnamed: 1,Unnamed: 2,Unnamed: 3,Unnamed: 4,Unnamed: 5
+2022,Infant Sleep Practices,Baby most often laid on back to sleep,,,,,
+2022,Infant Sleep Practices,Site Name,"N (Denominator)
+Unweighted Sample Size ","n  (Numerator) 
+Unweighted Frequency  ",Weighted % ,"Lower 95%
+Confidence Interval","Upper 95%
+Confidence Interval"
+2022,Infant Sleep Practices,Sites aggregated*,30228,24543,82.4,81.7,83
+2022,Infant Sleep Practices,Alabama,729,565,77.2,74,80.1
+2022,Infant Sleep Practices,Arizona,833,708,84.4,81.7,86.8
+2022,Infant Sleep Practices,Colorado,1203,1057,88.6,86.5,90.5
+2022,Infant Sleep Practices,Connecticut,1259,938,80.5,77.9,82.8
+2022,Infant Sleep Practices,Delaware,841,683,81.3,78.3,84
+2022,Infant Sleep Practices,District of Columbia,437,345,78.3,73.2,82.6
+2022,Infant Sleep Practices,Hawaii,1298,1050,80,76.7,82.8
+2022,Infant Sleep Practices,Kansas,989,810,81.1,77.9,83.9
+2022,Infant Sleep Practices,Kentucky,728,590,86.9,83.6,89.5
+2022,Infant Sleep Practices,Maine,663,596,89.5,86.2,92.1
+2022,Infant Sleep Practices,Massachusetts,1469,1162,85.6,83.6,87.5
+2022,Infant Sleep Practices,Michigan,1317,1113,87.1,84.8,89
+2022,Infant Sleep Practices,Missouri,796,653,82.8,79.6,85.6
+2022,Infant Sleep Practices,Montana,950,818,85.8,83,88.2
+2022,Infant Sleep Practices,Nebraska,1148,935,85.9,83.2,88.2
+2022,Infant Sleep Practices,New Jersey,892,669,76.2,73.2,79
+2022,Infant Sleep Practices,New Mexico,970,826,83.9,81.3,86.2
+2022,Infant Sleep Practices,New York City,1249,909,70.7,67.7,73.6
+2022,Infant Sleep Practices,New York State,815,668,78.3,74.3,81.8
+2022,Infant Sleep Practices,North Dakota,493,427,88.8,85.1,91.6
+2022,Infant Sleep Practices,Northern Mariana Islands,213,110,50.7,45.7,55.7
+2022,Infant Sleep Practices,Oklahoma,1440,1136,84,81.3,86.5
+2022,Infant Sleep Practices,Pennsylvania,1227,992,84.2,81.1,86.9
+2022,Infant Sleep Practices,Puerto Rico,940,504,52.9,49.3,56.6
+2022,Infant Sleep Practices,Rhode Island,753,652,85.6,82.3,88.4
+2022,Infant Sleep Practices,South Dakota,1219,1072,88.7,86.3,90.8
+2022,Infant Sleep Practices,Utah,1277,1078,86,83.5,88.2
+2022,Infant Sleep Practices,Vermont,815,740,90.5,88.1,92.4
+2022,Infant Sleep Practices,Virginia,949,801,84.2,79.8,87.8
+2022,Infant Sleep Practices,Washington,1093,890,83.1,80.3,85.6
+2022,Infant Sleep Practices,Wisconsin,799,668,88.6,85.7,91
+2022,Infant Sleep Practices,Wyoming,424,378,90.3,86.3,93.2
+2022,Infant Sleep Practices,"The aggregate estimates are not nationally representative, but instead reflect the combined estimates from jurisdictions included in the dataset and the estimates are proportional to the number of live births in each jurisdiction.",,,,,
+2022,Infant Sleep Practices,"* PRAMS sites aggregated for 2022: Alabama, Arizona, Colorado, Connecticut, Delaware, District of Columbia, Hawaii, Kansas, Kentucky, Maine, Massachusetts, Michigan, Missouri, Montana, Nebraska, New Jersey, New Mexico, New York City, New York State, North Dakota, Northern Mariana Islands, Oklahoma, Pennsylvania, Puerto Rico, Rhode Island, South Dakota, Utah, Vermont, Virginia, Washington, Wisconsin, and Wyoming that met the required 50% response rate threshold for inclusion. ",,,,,

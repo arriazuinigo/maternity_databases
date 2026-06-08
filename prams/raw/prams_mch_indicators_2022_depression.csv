@@ -1,0 +1,121 @@
+prams_year,source_sheet,Depression,Unnamed: 1,Unnamed: 2,Unnamed: 3,Unnamed: 4,Unnamed: 5
+2022,Depression,Self-reported depression in the 3 months before pregnancy,,,,,
+2022,Depression,Site Name,"N (Denominator)
+Unweighted Sample Size ","n  (Numerator) 
+Unweighted Frequency  ",Weighted % ,"Lower 95%
+Confidence Interval","Upper 95%
+Confidence Interval"
+2022,Depression,Sites aggregated*,31033,5462,17.1,16.4,17.7
+2022,Depression,Alabama,761,124,16.9,14.3,19.8
+2022,Depression,Arizona,835,137,16.9,14.4,19.6
+2022,Depression,Colorado,1211,193,15.8,13.6,18.3
+2022,Depression,Connecticut,1293,148,13.5,11.1,16.3
+2022,Depression,Delaware,870,154,18.6,15.8,21.6
+2022,Depression,District of Columbia,456,51,10.2,7.3,14
+2022,Depression,Hawaii,1324,131,9.5,7.5,11.9
+2022,Depression,Kansas,1045,246,21.3,18.3,24.5
+2022,Depression,Kentucky,752,171,24.3,20.5,28.5
+2022,Depression,Maine,685,152,22.4,18.8,26.5
+2022,Depression,Massachusetts,1501,193,14.4,12,17.1
+2022,Depression,Michigan,1343,299,20.4,17.9,23.1
+2022,Depression,Missouri,844,222,25.3,22.1,28.7
+2022,Depression,Montana,967,240,21.8,18.9,25
+2022,Depression,Nebraska,1185,210,20.2,17,23.9
+2022,Depression,New Jersey,906,65,7,5.4,9
+2022,Depression,New Mexico,989,183,19.8,17.3,22.4
+2022,Depression,New York City,1290,88,6,4.6,7.6
+2022,Depression,New York State,849,158,17.9,14.9,21.5
+2022,Depression,North Dakota,501,80,17.9,14.1,22.4
+2022,Depression,Northern Mariana Islands,209,19,9.1,6.6,12.4
+2022,Depression,Oklahoma,1464,310,20.8,17.7,24.2
+2022,Depression,Pennsylvania,1275,269,20.6,17.5,24
+2022,Depression,Puerto Rico,969,61,6.2,4.7,8.2
+2022,Depression,Rhode Island,776,126,15.4,12.7,18.6
+2022,Depression,South Dakota,1247,294,22.2,19.3,25.4
+2022,Depression,Utah,1319,345,24.5,21.7,27.5
+2022,Depression,Vermont,834,192,23.5,20.7,26.6
+2022,Depression,Virginia,970,146,15.5,12,19.8
+2022,Depression,Washington,1102,181,16.5,13.8,19.6
+2022,Depression,Wisconsin,815,160,19.3,16,23.1
+2022,Depression,Wyoming,446,114,26.4,21.6,31.8
+2022,Depression,Self-reported depression during pregnancy,,,,,
+2022,Depression,Site Name,"N (Denominator)
+Unweighted Sample Size ","n  (Numerator) 
+Unweighted Frequency  ",Weighted % ,"Lower 95%
+Confidence Interval","Upper 95%
+Confidence Interval"
+2022,Depression,Sites aggregated*,30827,5513,16.8,16.2,17.5
+2022,Depression,Alabama,752,127,17.4,14.8,20.4
+2022,Depression,Arizona,832,135,16.7,14.2,19.4
+2022,Depression,Colorado,1215,226,19.4,16.9,22.1
+2022,Depression,Connecticut,1279,167,14.4,12,17.3
+2022,Depression,Delaware,866,149,17.8,15.1,20.8
+2022,Depression,District of Columbia,456,83,16.2,12.5,20.6
+2022,Depression,Hawaii,1323,129,9.9,7.8,12.3
+2022,Depression,Kansas,1038,225,21.3,18.4,24.6
+2022,Depression,Kentucky,748,163,21.7,18.1,25.8
+2022,Depression,Maine,679,123,16.3,13.2,20
+2022,Depression,Massachusetts,1497,190,13,10.8,15.5
+2022,Depression,Michigan,1341,298,19.6,17.2,22.2
+2022,Depression,Missouri,823,221,25,21.8,28.5
+2022,Depression,Montana,972,217,19.3,16.6,22.4
+2022,Depression,Nebraska,1175,199,19.2,16.1,22.8
+2022,Depression,New Jersey,906,69,7.7,6,9.8
+2022,Depression,New Mexico,978,187,20.4,17.9,23.1
+2022,Depression,New York City,1274,91,6.3,5,8
+2022,Depression,New York State,848,147,17.4,14.4,21
+2022,Depression,North Dakota,503,93,18.6,14.8,23.1
+2022,Depression,Northern Mariana Islands,212,23,10.6,7.9,14
+2022,Depression,Oklahoma,1454,333,21.3,18.2,24.7
+2022,Depression,Pennsylvania,1257,235,17.1,14.3,20.3
+2022,Depression,Puerto Rico,963,86,8.7,6.9,11
+2022,Depression,Rhode Island,770,159,19,16,22.4
+2022,Depression,South Dakota,1233,300,22.6,19.7,25.8
+2022,Depression,Utah,1308,351,24.7,21.9,27.7
+2022,Depression,Vermont,816,177,23,20.1,26.1
+2022,Depression,Virginia,960,165,16.9,13.2,21.3
+2022,Depression,Washington,1093,186,16.3,13.6,19.3
+2022,Depression,Wisconsin,815,158,18.7,15.4,22.4
+2022,Depression,Wyoming,441,101,21.6,17.2,26.7
+2022,Depression,Self-reported postpartum depressive symptoms‡,,,,,
+2022,Depression,Site Name,"N (Denominator)
+Unweighted Sample Size ","n  (Numerator) 
+Unweighted Frequency  ",Weighted % ,"Lower 95%
+Confidence Interval","Upper 95%
+Confidence Interval"
+2022,Depression,Sites aggregated*,30706,4269,12.7,12.1,13.3
+2022,Depression,Alabama,737,116,16.2,13.7,19.1
+2022,Depression,Arizona,836,95,11.7,9.6,14.1
+2022,Depression,Colorado,1210,146,12.5,10.5,14.8
+2022,Depression,Connecticut,1275,174,12.2,10.1,14.7
+2022,Depression,Delaware,865,87,10.4,8.4,12.9
+2022,Depression,District of Columbia,448,69,14.6,11.1,18.9
+2022,Depression,Hawaii,1315,173,13,10.7,15.8
+2022,Depression,Kansas,1033,143,11.9,9.7,14.5
+2022,Depression,Kentucky,728,135,17.6,14.4,21.5
+2022,Depression,Maine,687,83,9.8,7.5,12.7
+2022,Depression,Massachusetts,1497,183,10,8.3,12.1
+2022,Depression,Michigan,1337,214,14.3,12.2,16.6
+2022,Depression,Missouri,835,141,15.6,13,18.7
+2022,Depression,Montana,959,136,12.5,10.2,15.1
+2022,Depression,Nebraska,1164,176,12.8,10.3,15.8
+2022,Depression,New Jersey,892,94,9,7.3,11.1
+2022,Depression,New Mexico,976,117,12.4,10.4,14.7
+2022,Depression,New York City,1274,161,11.5,9.6,13.6
+2022,Depression,New York State,850,117,12.4,9.8,15.5
+2022,Depression,North Dakota,496,65,10.5,7.8,14.1
+2022,Depression,Northern Mariana Islands,210,48,23.2,19.2,27.7
+2022,Depression,Oklahoma,1460,222,14.9,12.3,18
+2022,Depression,Pennsylvania,1267,192,12.4,10,15.3
+2022,Depression,Puerto Rico,959,173,17.7,15.1,20.7
+2022,Depression,Rhode Island,761,74,8,6.1,10.5
+2022,Depression,South Dakota,1235,179,11,9.1,13.3
+2022,Depression,Utah,1307,221,15.3,13,17.9
+2022,Depression,Vermont,806,98,12.9,10.6,15.5
+2022,Depression,Virginia,958,110,14,10.7,18.2
+2022,Depression,Washington,1084,145,11.8,9.6,14.4
+2022,Depression,Wisconsin,810,115,9.2,7.2,11.6
+2022,Depression,Wyoming,435,67,14.4,10.8,18.9
+2022,Depression,"The aggregate estimates are not nationally representative, but instead reflect the combined estimates from jurisdictions included in the dataset and the estimates are proportional to the number of live births in each jurisdiction.",,,,,
+2022,Depression,"* PRAMS sites aggregated for 2022: Alabama, Arizona, Colorado, Connecticut, Delaware, District of Columbia, Hawaii, Kansas, Kentucky, Maine, Massachusetts, Michigan, Missouri, Montana, Nebraska, New Jersey, New Mexico, New York City, New York State, North Dakota, Northern Mariana Islands, Oklahoma, Pennsylvania, Puerto Rico, Rhode Island, South Dakota, Utah, Vermont, Virginia, Washington, Wisconsin, and Wyoming that met the required 50% response rate threshold for inclusion. ",,,,,
+2022,Depression,"‡ Defined as “always” or “often” feeling down, depressed, or hopeless or having little interest or little pleasure in doing things she usually enjoyed since delivery.",,,,,

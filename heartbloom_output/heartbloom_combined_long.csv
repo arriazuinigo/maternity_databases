@@ -64606,3 +64606,6 @@ prams,aggregate_indicator,,2011,PRAMS Total,PRAMS Total,Stress,(*PCH) Indicator 
 prams,aggregate_indicator,,2011,PRAMS Total,PRAMS Total,Stress,(*PCH) Indicator of adequate social support postpartum,NO,7.6,%,135.0,,,,,,,,,,,,,,,,,Non-WIC,On WIC during Pregnancy
 prams,aggregate_indicator,,2011,PRAMS Total,PRAMS Total,Stress,(*PCH) Indicator of adequate social support postpartum,YES,92.4,%,1903.0,,,,,,,,,,,,,,,,,Non-WIC,On WIC during Pregnancy
 prams,aggregate_indicator,,2011,MO,Missouri,Pregnancy History,History of previous live births,LBW & PRETERM,2.4,%,26.0,,,,,,,,,,,,,,,,,Intended,Pregnancy Intendedness
+finngen,gwas_endpoint,O15_PREECLAMPS,DF13,FI,Finland,Pre-eclampsia,GWAS summary statistic,preeclampsia,3.29,period_prevalence_pct,9256.0,,,,,,,,True,False,,,,,,,,,
+finngen,gwas_endpoint,O15_GESTAT_HYPERT,DF13,FI,Finland,Gestational [pregnancy-induced] hypertension,GWAS summary statistic,gestational_hypertension,4.43,period_prevalence_pct,12482.0,,,,,,,,False,True,,,,,,,,,
+finngen,gwas_endpoint,O15_PRE_OR_ECLAMPSIA,DF13,FI,Finland,Pre-eclampsia or eclampsia,GWAS summary statistic,preeclampsia_or_eclampsia,3.53,period_prevalence_pct,9956.0,,,,,,,,True,False,,,,,,,,,

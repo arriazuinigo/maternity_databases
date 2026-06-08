@@ -1,0 +1,47 @@
+prams_year,source_sheet,Oral Health,Unnamed: 1,Unnamed: 2,Unnamed: 3,Unnamed: 4,Unnamed: 5
+2021,Oral Health,Teeth cleaned during pregnancy by a dentist or dental hygienist,,,,,
+2021,Oral Health,Site Name,"N (Denominator)
+Unweighted Sample Size ","n  (Numerator) 
+Unweighted Frequency  ",Weighted % ,"Lower 95%
+Confidence Interval","Upper 95%
+Confidence Interval"
+2021,Oral Health,Sites aggregated*,36194,16026,45.1,44.3,45.9
+2021,Oral Health,Alabama,686,261,37.1,33.6,40.6
+2021,Oral Health,Arkansas,833,314,41.3,36.3,46.5
+2021,Oral Health,Colorado,1257,651,51.3,48.1,54.4
+2021,Oral Health,Connecticut,1322,682,57.5,54.3,60.8
+2021,Oral Health,Delaware,827,357,42.9,39.3,46.7
+2021,Oral Health,District of Columbia,493,263,55.7,50.6,60.7
+2021,Oral Health,Georgia,784,250,33.6,29.4,38
+2021,Oral Health,Hawaii,1342,614,44.6,41,48.3
+2021,Oral Health,Illinois,1112,508,45.7,42.4,49
+2021,Oral Health,Kansas,1124,531,49.3,45.7,52.9
+2021,Oral Health,Louisiana,667,283,41.8,37.9,45.8
+2021,Oral Health,Maine,782,356,44.6,40.6,48.8
+2021,Oral Health,Massachusetts,1315,613,52.7,49.3,56.1
+2021,Oral Health,Michigan,1364,618,46.4,43.2,49.7
+2021,Oral Health,Minnesota,632,304,53.8,48.1,59.4
+2021,Oral Health,Mississippi,875,290,35.3,31.5,39.4
+2021,Oral Health,Missouri,825,371,45.1,41.2,49
+2021,Oral Health,Montana,1161,578,49.9,46.7,53
+2021,Oral Health,Nebraska,1207,515,49.8,46.1,53.4
+2021,Oral Health,New Jersey,931,400,44.6,41.2,48
+2021,Oral Health,New Mexico,1054,433,39.6,36.8,42.5
+2021,Oral Health,New York City,1249,509,41.6,38.5,44.9
+2021,Oral Health,New York State,864,390,43.8,39.4,48.2
+2021,Oral Health,North Dakota,582,250,51.5,46.9,56
+2021,Oral Health,Oklahoma,1457,465,38.2,34.4,42
+2021,Oral Health,Oregon,1855,897,52.5,49,55.9
+2021,Oral Health,Pennsylvania,924,419,45.3,41.4,49.2
+2021,Oral Health,Puerto Rico,963,405,42,38.5,45.7
+2021,Oral Health,South Dakota,1016,380,45.2,41.7,48.7
+2021,Oral Health,Tennessee,623,212,34.8,30.6,39.3
+2021,Oral Health,Utah,1253,644,56.3,53.1,59.4
+2021,Oral Health,Vermont,946,537,55,51.9,58.2
+2021,Oral Health,Virginia,932,455,46.3,41,51.7
+2021,Oral Health,Washington,1137,558,51.3,47.8,54.8
+2021,Oral Health,West Virginia,602,158,32.7,28.2,37.6
+2021,Oral Health,Wisconsin,754,329,51.7,47,56.4
+2021,Oral Health,Wyoming,444,226,49.9,44.3,55.5
+2021,Oral Health,"The aggregate estimates are not nationally representative, but instead reflect the combined estimates from jurisdictions included in the dataset and the estimates are proportional to the number of live births in each jurisdiction.",,,,,
+2021,Oral Health,"* PRAMS sites aggregated for 2021: Alabama, Arkansas, Colorado, Connecticut, Delaware, District of Columbia, Georgia, Hawaii, Illinois, Kansas, Louisiana, Maine, Massachusetts, Michigan, Minnesota, Mississippi, Missouri, Montana, Nebraska, New Jersey, New Mexico, New York City, New York State, North Dakota, Oklahoma, Oregon, Pennsylvania, Puerto Rico, South Dakota, Tennessee, Utah, Vermont, Virginia, Washington, West Virginia, Wisconsin, and Wyoming that met the required 50% response rate threshold for inclusion. ",,,,,

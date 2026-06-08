@@ -1,0 +1,7 @@
+source,comparison_level,period,year_start,year_end,geography,population,phenotype,measure,value,value_unit,n_records,n_cases,source_detail,notes
+FinnGen,gwas_endpoint,DF13,,,Finland,FinnGen GWAS participants,Pre-eclampsia,FinnGen female cases,9256.0,cases,1,9256,O15_PREECLAMPS,Release-based GWAS endpoint metadata; not annual 2015-2026 observations.
+FinnGen,gwas_endpoint,DF13,,,Finland,FinnGen GWAS participants,Pre-eclampsia,period prevalence,3.29,%,1,9256,O15_PREECLAMPS,Risteys endpoint metadata.
+FinnGen,gwas_endpoint,DF13,,,Finland,FinnGen GWAS participants,Gestational [pregnancy-induced] hypertension,FinnGen female cases,12482.0,cases,1,12482,O15_GESTAT_HYPERT,Release-based GWAS endpoint metadata; not annual 2015-2026 observations.
+FinnGen,gwas_endpoint,DF13,,,Finland,FinnGen GWAS participants,Gestational [pregnancy-induced] hypertension,period prevalence,4.43,%,1,12482,O15_GESTAT_HYPERT,Risteys endpoint metadata.
+FinnGen,gwas_endpoint,DF13,,,Finland,FinnGen GWAS participants,Pre-eclampsia or eclampsia,FinnGen female cases,9956.0,cases,1,9956,O15_PRE_OR_ECLAMPSIA,Release-based GWAS endpoint metadata; not annual 2015-2026 observations.
+FinnGen,gwas_endpoint,DF13,,,Finland,FinnGen GWAS participants,Pre-eclampsia or eclampsia,period prevalence,3.53,%,1,9956,O15_PRE_OR_ECLAMPSIA,Risteys endpoint metadata.

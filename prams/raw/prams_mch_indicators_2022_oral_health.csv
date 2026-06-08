@@ -1,0 +1,42 @@
+prams_year,source_sheet,Oral Health,Unnamed: 1,Unnamed: 2,Unnamed: 3,Unnamed: 4,Unnamed: 5
+2022,Oral Health,Teeth cleaned during pregnancy by a dentist or dental hygienist,,,,,
+2022,Oral Health,Site Name,"N (Denominator)
+Unweighted Sample Size ","n  (Numerator) 
+Unweighted Frequency  ",Weighted % ,"Lower 95%
+Confidence Interval","Upper 95%
+Confidence Interval"
+2022,Oral Health,Sites aggregated*,31089,14240,46.9,46,47.8
+2022,Oral Health,Alabama,759,300,39.1,35.8,42.4
+2022,Oral Health,Arizona,842,324,37,34,40.1
+2022,Oral Health,Colorado,1223,630,51.4,48.1,54.6
+2022,Oral Health,Connecticut,1291,622,57.4,54,60.7
+2022,Oral Health,Delaware,869,358,41,37.5,44.5
+2022,Oral Health,District of Columbia,458,256,52.8,47.3,58.1
+2022,Oral Health,Hawaii,1327,627,47.2,43.4,50.9
+2022,Oral Health,Kansas,1047,499,48.9,45.1,52.7
+2022,Oral Health,Kentucky,761,266,36.7,32.4,41.2
+2022,Oral Health,Maine,683,364,53.7,49.2,58.2
+2022,Oral Health,Massachusetts,1516,757,55.1,51.7,58.4
+2022,Oral Health,Michigan,1347,598,48.7,45.5,51.9
+2022,Oral Health,Missouri,836,386,47.9,44.1,51.8
+2022,Oral Health,Montana,971,464,50.1,46.4,53.7
+2022,Oral Health,Nebraska,1179,500,49.1,45.2,53
+2022,Oral Health,New Jersey,913,400,45.1,41.8,48.5
+2022,Oral Health,New Mexico,981,452,43.8,40.7,46.9
+2022,Oral Health,New York City,1301,479,36,33.1,39
+2022,Oral Health,New York State,854,404,48.3,44,52.6
+2022,Oral Health,North Dakota,499,199,47,41.7,52.3
+2022,Oral Health,Northern Mariana Islands,214,71,31.9,27.5,36.7
+2022,Oral Health,Oklahoma,1468,540,39.5,35.8,43.4
+2022,Oral Health,Pennsylvania,1279,580,49.2,45.3,53.2
+2022,Oral Health,Puerto Rico,961,452,47.6,44,51.3
+2022,Oral Health,Rhode Island,776,431,57.8,53.7,61.8
+2022,Oral Health,South Dakota,1248,509,50.8,47.3,54.4
+2022,Oral Health,Utah,1319,631,51.9,48.6,55.2
+2022,Oral Health,Vermont,824,515,60.8,57.3,64.2
+2022,Oral Health,Virginia,971,484,44.9,39.8,50
+2022,Oral Health,Washington,1105,579,55.5,51.9,59.2
+2022,Oral Health,Wisconsin,826,361,49.1,44.7,53.4
+2022,Oral Health,Wyoming,441,202,50.1,44.4,55.9
+2022,Oral Health,"The aggregate estimates are not nationally representative, but instead reflect the combined estimates from jurisdictions included in the dataset and the estimates are proportional to the number of live births in each jurisdiction.",,,,,
+2022,Oral Health,"* PRAMS sites aggregated for 2022: Alabama, Arizona, Colorado, Connecticut, Delaware, District of Columbia, Hawaii, Kansas, Kentucky, Maine, Massachusetts, Michigan, Missouri, Montana, Nebraska, New Jersey, New Mexico, New York City, New York State, North Dakota, Northern Mariana Islands, Oklahoma, Pennsylvania, Puerto Rico, Rhode Island, South Dakota, Utah, Vermont, Virginia, Washington, Wisconsin, and Wyoming that met the required 50% response rate threshold for inclusion. ",,,,,

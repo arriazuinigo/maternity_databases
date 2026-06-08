@@ -141,6 +141,35 @@ def analyse_prams(df: pd.DataFrame) -> dict:
     return output
 
 
+def analyse_finngen(metadata: pd.DataFrame, variants: pd.DataFrame | None = None) -> dict:
+    """Compute FinnGen endpoint and optional GWAS variant summary."""
+    variants = variants if variants is not None else pd.DataFrame()
+    output = {
+        "endpoint_count": int(len(metadata)),
+        "variant_rows": int(len(variants)),
+    }
+
+    if not metadata.empty and "condition_group" in metadata.columns:
+        output["endpoints_by_condition"] = {
+            str(key): int(value)
+            for key, value in metadata["condition_group"].value_counts().to_dict().items()
+        }
+
+    if not variants.empty and "endpoint_id" in variants.columns:
+        output["variants_by_endpoint"] = {
+            str(key): int(value)
+            for key, value in variants["endpoint_id"].value_counts().to_dict().items()
+        }
+
+    if not variants.empty and "pval" in variants.columns:
+        output["min_pvalue_by_endpoint"] = {
+            str(key): value
+            for key, value in variants.groupby("endpoint_id")["pval"].min().to_dict().items()
+        }
+
+    return output
+
+
 def plot_nhanes(df: pd.DataFrame, out_dir: Path) -> None:
     """Generate a NHANES cardiovascular risk dashboard."""
     if not HAS_MPL:
@@ -319,6 +348,17 @@ def analyse_processed_outputs(
         summary["prams"] = analyse_prams(prams_df)
         if not no_plots:
             plot_prams(prams_df, output_dir)
+
+    finngen_manifest_path = output_dir / "finngen_endpoint_manifest.csv"
+    finngen_processed_path = output_dir / "finngen_processed.csv"
+    if finngen_manifest_path.exists():
+        metadata = pd.read_csv(finngen_manifest_path)
+        variants = pd.DataFrame()
+        if finngen_processed_path.exists():
+            processed = pd.read_csv(finngen_processed_path)
+            if "record_level" in processed.columns:
+                variants = processed[processed["record_level"] == "gwas_variant"].copy()
+        summary["finngen"] = analyse_finngen(metadata, variants)
 
     summary_path = output_dir / "pipeline_summary.json"
     with open(summary_path, "w") as f:

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import tempfile
 import time
+from pathlib import Path
 from typing import Optional
 
 import numpy as np
@@ -33,7 +34,51 @@ NHANES_CYCLES = {
         "diq": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/DIQ_I.xpt",
         "bmx": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/BMX_I.xpt",
     },
+    "2017-March 2020": {
+        "demo": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_DEMO.xpt",
+        "repro": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_RHQ.xpt",
+        "bpq": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_BPQ.xpt",
+        "bpx": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_BPXO.xpt",
+        "tchol": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_TCHOL.xpt",
+        "hdl": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_HDL.xpt",
+        "diq": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_DIQ.xpt",
+        "bmx": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_BMX.xpt",
+    },
+    "2021-2023": {
+        "demo": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DEMO_L.xpt",
+        "repro": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/RHQ_L.xpt",
+        "bpq": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BPQ_L.xpt",
+        "bpx": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BPXO_L.xpt",
+        "tchol": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/TCHOL_L.xpt",
+        "hdl": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/HDL_L.xpt",
+        "diq": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DIQ_L.xpt",
+        "bmx": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BMX_L.xpt",
+    },
 }
+
+NHANES_CYCLE_YEARS = {
+    "2015-2016": (2015, 2016),
+    "2017-2018": (2017, 2018),
+    "2017-March 2020": (2017, 2020),
+    "2021-2023": (2021, 2023),
+}
+
+NHANES_UNAVAILABLE_WINDOWS = [
+    {
+        "cycle": "2023-2024",
+        "start_year": 2023,
+        "end_year": 2024,
+        "status": "not_public_in_checked_cdc_xpt_path",
+    },
+    {
+        "cycle": "2025-2026",
+        "start_year": 2025,
+        "end_year": 2026,
+        "status": "not_public_in_checked_cdc_xpt_path",
+    },
+]
+
+RAW_DIR = Path(__file__).resolve().parent / "raw"
 
 NHANES_KEEP = {
     "demo": [
@@ -73,7 +118,10 @@ def _fetch_xpt(url: str, retries: int = 3) -> Optional[pd.DataFrame]:
             with tempfile.NamedTemporaryFile(suffix=".XPT") as tmp:
                 tmp.write(response.content)
                 tmp.flush()
-                df, _ = pyreadstat.read_xport(tmp.name)
+                try:
+                    df, _ = pyreadstat.read_xport(tmp.name)
+                except UnicodeDecodeError:
+                    df = pd.read_sas(tmp.name, format="xport", encoding="latin1")
             print(f"OK ({len(df):,} rows)")
             return df
         except Exception as exc:
@@ -81,6 +129,70 @@ def _fetch_xpt(url: str, retries: int = 3) -> Optional[pd.DataFrame]:
             if attempt < retries:
                 time.sleep(2**attempt)
     return None
+
+
+def _slug(text: str) -> str:
+    return (
+        text.lower()
+        .replace(" ", "_")
+        .replace("-", "_")
+        .replace("/", "_")
+        .replace("march", "mar")
+    )
+
+
+def export_nhanes_raw_csv(
+    start_year: int = 2015,
+    end_year: int = 2026,
+    raw_dir: Path = RAW_DIR,
+) -> tuple[list[Path], Path]:
+    """Export available raw NHANES XPT modules to per-module CSV files."""
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    written: list[Path] = []
+    manifest_rows: list[dict] = []
+
+    for cycle, urls in NHANES_CYCLES.items():
+        cycle_start, cycle_end = NHANES_CYCLE_YEARS[cycle]
+        if cycle_end < start_year or cycle_start > end_year:
+            continue
+
+        for module, url in urls.items():
+            df = _fetch_xpt(url)
+            filename = f"nhanes_{_slug(cycle)}_{module}_raw.csv"
+            path = raw_dir / filename
+            status = "download_failed"
+            row_count = 0
+
+            if df is not None:
+                df = df.copy()
+                df.insert(0, "nhanes_cycle", cycle)
+                df.insert(1, "nhanes_module", module)
+                df.to_csv(path, index=False)
+                written.append(path)
+                status = "saved"
+                row_count = len(df)
+
+            manifest_rows.append(
+                {
+                    "source": "nhanes",
+                    "cycle": cycle,
+                    "start_year": cycle_start,
+                    "end_year": cycle_end,
+                    "module": module,
+                    "url": url,
+                    "csv_path": str(path if status == "saved" else ""),
+                    "rows": row_count,
+                    "status": status,
+                }
+            )
+
+    for row in NHANES_UNAVAILABLE_WINDOWS:
+        if row["end_year"] >= start_year and row["start_year"] <= end_year:
+            manifest_rows.append({"source": "nhanes", "module": "", "url": "", **row})
+
+    manifest_path = raw_dir / "nhanes_raw_manifest_2015_2026.csv"
+    pd.DataFrame(manifest_rows).to_csv(manifest_path, index=False)
+    return written, manifest_path
 
 
 def _keep_cols(df: pd.DataFrame, module: str) -> pd.DataFrame:

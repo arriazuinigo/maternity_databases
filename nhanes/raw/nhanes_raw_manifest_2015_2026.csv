@@ -1,0 +1,35 @@
+source,cycle,start_year,end_year,module,url,csv_path,rows,status
+nhanes,2017-2018,2017,2018,demo,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DEMO_J.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2017_2018_demo_raw.csv,9254.0,saved
+nhanes,2017-2018,2017,2018,repro,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/RHQ_J.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2017_2018_repro_raw.csv,3286.0,saved
+nhanes,2017-2018,2017,2018,bpq,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BPQ_J.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2017_2018_bpq_raw.csv,6161.0,saved
+nhanes,2017-2018,2017,2018,bpx,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BPX_J.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2017_2018_bpx_raw.csv,8704.0,saved
+nhanes,2017-2018,2017,2018,tchol,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/TCHOL_J.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2017_2018_tchol_raw.csv,7435.0,saved
+nhanes,2017-2018,2017,2018,hdl,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/HDL_J.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2017_2018_hdl_raw.csv,7435.0,saved
+nhanes,2017-2018,2017,2018,diq,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DIQ_J.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2017_2018_diq_raw.csv,8897.0,saved
+nhanes,2017-2018,2017,2018,bmx,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BMX_J.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2017_2018_bmx_raw.csv,8704.0,saved
+nhanes,2015-2016,2015,2016,demo,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/DEMO_I.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2015_2016_demo_raw.csv,9971.0,saved
+nhanes,2015-2016,2015,2016,repro,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/RHQ_I.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2015_2016_repro_raw.csv,3471.0,saved
+nhanes,2015-2016,2015,2016,bpq,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/BPQ_I.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2015_2016_bpq_raw.csv,6327.0,saved
+nhanes,2015-2016,2015,2016,bpx,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/BPX_I.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2015_2016_bpx_raw.csv,9544.0,saved
+nhanes,2015-2016,2015,2016,tchol,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/TCHOL_I.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2015_2016_tchol_raw.csv,8021.0,saved
+nhanes,2015-2016,2015,2016,hdl,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/HDL_I.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2015_2016_hdl_raw.csv,8021.0,saved
+nhanes,2015-2016,2015,2016,diq,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/DIQ_I.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2015_2016_diq_raw.csv,9575.0,saved
+nhanes,2015-2016,2015,2016,bmx,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/BMX_I.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2015_2016_bmx_raw.csv,9544.0,saved
+nhanes,2017-March 2020,2017,2020,demo,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_DEMO.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2017_mar_2020_demo_raw.csv,15560.0,saved
+nhanes,2017-March 2020,2017,2020,repro,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_RHQ.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2017_mar_2020_repro_raw.csv,5314.0,saved
+nhanes,2017-March 2020,2017,2020,bpq,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_BPQ.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2017_mar_2020_bpq_raw.csv,10195.0,saved
+nhanes,2017-March 2020,2017,2020,bpx,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_BPXO.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2017_mar_2020_bpx_raw.csv,11656.0,saved
+nhanes,2017-March 2020,2017,2020,tchol,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_TCHOL.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2017_mar_2020_tchol_raw.csv,12198.0,saved
+nhanes,2017-March 2020,2017,2020,hdl,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_HDL.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2017_mar_2020_hdl_raw.csv,12198.0,saved
+nhanes,2017-March 2020,2017,2020,diq,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_DIQ.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2017_mar_2020_diq_raw.csv,14986.0,saved
+nhanes,2017-March 2020,2017,2020,bmx,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_BMX.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2017_mar_2020_bmx_raw.csv,14300.0,saved
+nhanes,2021-2023,2021,2023,demo,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DEMO_L.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2021_2023_demo_raw.csv,11933.0,saved
+nhanes,2021-2023,2021,2023,repro,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/RHQ_L.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2021_2023_repro_raw.csv,3917.0,saved
+nhanes,2021-2023,2021,2023,bpq,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BPQ_L.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2021_2023_bpq_raw.csv,8501.0,saved
+nhanes,2021-2023,2021,2023,bpx,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BPXO_L.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2021_2023_bpx_raw.csv,7801.0,saved
+nhanes,2021-2023,2021,2023,tchol,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/TCHOL_L.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2021_2023_tchol_raw.csv,8068.0,saved
+nhanes,2021-2023,2021,2023,hdl,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/HDL_L.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2021_2023_hdl_raw.csv,8068.0,saved
+nhanes,2021-2023,2021,2023,diq,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DIQ_L.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2021_2023_diq_raw.csv,11744.0,saved
+nhanes,2021-2023,2021,2023,bmx,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BMX_L.xpt,/Users/arriazui/Downloads/master/maternity_databases/nhanes/raw/nhanes_2021_2023_bmx_raw.csv,8860.0,saved
+nhanes,2023-2024,2023,2024,,,,,not_public_in_checked_cdc_xpt_path
+nhanes,2025-2026,2025,2026,,,,,not_public_in_checked_cdc_xpt_path

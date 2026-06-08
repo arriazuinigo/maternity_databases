@@ -1,0 +1,29 @@
+{
+  "nhanes": {
+    "source_specific_path": "comparison/nhanes_comparison.csv",
+    "normalized_path": "comparison/nhanes_comparison_normalized.csv",
+    "source_specific_rows": 11,
+    "normalized_rows": 11
+  },
+  "prams": {
+    "source_specific_path": "comparison/prams_comparison.csv",
+    "normalized_path": "comparison/prams_comparison_normalized.csv",
+    "source_specific_rows": 98,
+    "normalized_rows": 98
+  },
+  "finngen": {
+    "source_specific_path": "comparison/finngen_comparison.csv",
+    "normalized_path": "comparison/finngen_comparison_normalized.csv",
+    "source_specific_rows": 6,
+    "normalized_rows": 6
+  },
+  "all_databases": {
+    "path": "comparison/all_databases_comparison.csv",
+    "rows": 115,
+    "rows_by_source": {
+      "PRAMS": 98,
+      "NHANES": 11,
+      "FinnGen": 6
+    }
+  }
+}

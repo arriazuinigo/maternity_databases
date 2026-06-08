@@ -6,7 +6,7 @@ import argparse
 from pathlib import Path
 
 from analysis import analyse_nhanes, plot_nhanes
-from nhanes import build_nhanes
+from nhanes import build_nhanes, export_nhanes_raw_csv
 
 
 def main() -> None:
@@ -24,9 +24,20 @@ def main() -> None:
         help="Output directory",
     )
     parser.add_argument("--no-plots", action="store_true", help="Skip charts")
+    parser.add_argument(
+        "--export-raw",
+        action="store_true",
+        help="Export available 2015-2026 raw NHANES modules to nhanes/raw",
+    )
     args = parser.parse_args()
 
     args.output_dir.mkdir(exist_ok=True)
+
+    if args.export_raw:
+        files, manifest = export_nhanes_raw_csv()
+        print(f"Raw NHANES CSV files saved: {len(files)}")
+        print(f"Raw manifest saved -> {manifest}")
+
     df = build_nhanes(cycles=args.cycles)
     stats = analyse_nhanes(df)
     df.to_csv(args.output_dir / "nhanes_processed.csv", index=False)

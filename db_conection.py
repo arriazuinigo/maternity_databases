@@ -16,6 +16,7 @@ import json
 from pathlib import Path
 
 from analysis import (
+    analyse_finngen,
     analyse_nhanes,
     analyse_prams,
     demo_patients,
@@ -24,12 +25,40 @@ from analysis import (
     score_patients,
 )
 from combine_datasources import save_combined
-from nhanes import build_nhanes
-from prams import fetch_prams
+from finngen import build_finngen, export_finngen_raw_csv
+from nhanes import build_nhanes, export_nhanes_raw_csv
+from prams import export_prams_raw_csv, fetch_prams
 
 
 OUT = Path("heartbloom_output")
 OUT.mkdir(exist_ok=True)
+
+
+def export_raw_datasources(
+    source: str,
+    finngen_raw_dir: Path,
+    finngen_pvalue_threshold: float,
+    finngen_top_n: int,
+) -> None:
+    """Export available 2015-2026 raw CSVs into each datasource folder."""
+    if source in ("nhanes", "both"):
+        files, manifest = export_nhanes_raw_csv()
+        print(f"\nRaw NHANES CSV files saved: {len(files)}")
+        print(f"Raw NHANES manifest saved -> {manifest}")
+
+    if source in ("prams", "both"):
+        files, manifest = export_prams_raw_csv()
+        print(f"\nRaw PRAMS CSV files saved: {len(files)}")
+        print(f"Raw PRAMS manifest saved -> {manifest}")
+
+    if source in ("finngen", "both"):
+        files, manifest = export_finngen_raw_csv(
+            raw_dir=finngen_raw_dir,
+            pvalue_threshold=finngen_pvalue_threshold,
+            top_n=finngen_top_n,
+        )
+        print(f"\nRaw FinnGen CSV files saved: {len(files)}")
+        print(f"Raw FinnGen manifest saved -> {manifest}")
 
 
 def run_nhanes(cycles: list[str], no_plots: bool = False) -> tuple[object, dict]:
@@ -94,6 +123,39 @@ def run_prams(
     return prams_df, stats
 
 
+def run_finngen(
+    raw_dir: Path,
+    pvalue_threshold: float,
+    top_n: int,
+) -> tuple[object, dict]:
+    """Run FinnGen endpoint metadata and local GWAS summary-stat processing."""
+    metadata, variants, _ = build_finngen(
+        raw_dir=raw_dir,
+        pvalue_threshold=pvalue_threshold,
+        top_n=top_n,
+    )
+    stats = analyse_finngen(metadata, variants)
+
+    manifest_path = OUT / "finngen_endpoint_manifest.csv"
+    processed_path = OUT / "finngen_processed.csv"
+    summary_path = OUT / "finngen_summary.json"
+
+    metadata.to_csv(manifest_path, index=False)
+    processed = variants if not variants.empty else metadata.assign(record_level="gwas_endpoint")
+    processed.to_csv(processed_path, index=False)
+
+    with open(summary_path, "w") as f:
+        json.dump(stats, f, indent=2, default=str)
+
+    print("\nFinnGen Summary")
+    print(f"  Endpoints tracked            : {stats['endpoint_count']:,}")
+    print(f"  Variant rows extracted       : {stats['variant_rows']:,}")
+    print(f"  Endpoint manifest saved -> {manifest_path}")
+    print(f"  Processed data saved -> {processed_path}")
+
+    return processed, stats
+
+
 def run_demo_scorer() -> None:
     """Run the HeartBloom batch scorer demo."""
     print("\n-- HeartBloom Batch Scorer (demo) --")
@@ -106,7 +168,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="HeartBloom CDC data pipeline")
     parser.add_argument(
         "--source",
-        choices=["nhanes", "prams", "both"],
+        choices=["nhanes", "prams", "finngen", "both"],
         default="both",
         help="Which dataset to process (default: both)",
     )
@@ -134,15 +196,54 @@ def main() -> None:
         help="Skip chart generation",
     )
     parser.add_argument(
+        "--finngen-raw-dir",
+        type=Path,
+        default=Path("finngen/raw"),
+        help="Folder containing downloaded FinnGen summary-stat files",
+    )
+    parser.add_argument(
+        "--finngen-pvalue-threshold",
+        type=float,
+        default=5e-8,
+        help="P-value threshold for FinnGen variant extraction",
+    )
+    parser.add_argument(
+        "--finngen-top-n",
+        type=int,
+        default=500,
+        help="Top FinnGen variants to retain per endpoint when raw files exist",
+    )
+    parser.add_argument(
         "--skip-combine",
         action="store_true",
         help="Do not write the harmonized combined datasource table",
+    )
+    parser.add_argument(
+        "--export-raw",
+        action="store_true",
+        help="Export available 2015-2026 raw CSVs into each datasource folder",
+    )
+    parser.add_argument(
+        "--raw-only",
+        action="store_true",
+        help="Only export raw CSVs; skip processed pipeline execution",
     )
     args = parser.parse_args()
 
     print("=" * 60)
     print("  HeartBloom CDC Data Pipeline")
     print("=" * 60)
+
+    if args.export_raw or args.raw_only:
+        export_raw_datasources(
+            source=args.source,
+            finngen_raw_dir=args.finngen_raw_dir,
+            finngen_pvalue_threshold=args.finngen_pvalue_threshold,
+            finngen_top_n=args.finngen_top_n,
+        )
+        if args.raw_only:
+            print("\nDone.")
+            return
 
     summary: dict = {}
 
@@ -154,6 +255,13 @@ def main() -> None:
             limit=args.prams_limit,
             no_plots=args.no_plots,
             max_rows=args.prams_max_rows,
+        )
+
+    if args.source in ("finngen", "both"):
+        _, summary["finngen"] = run_finngen(
+            raw_dir=args.finngen_raw_dir,
+            pvalue_threshold=args.finngen_pvalue_threshold,
+            top_n=args.finngen_top_n,
         )
 
     run_demo_scorer()

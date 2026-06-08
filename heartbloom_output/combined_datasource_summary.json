@@ -1,10 +1,12 @@
 {
   "nhanes_input_rows": 1552,
   "prams_input_rows": 63055,
-  "combined_rows": 64607,
+  "finngen_input_rows": 3,
+  "combined_rows": 64610,
   "rows_by_source": {
     "prams": 63055,
-    "nhanes": 1552
+    "nhanes": 1552,
+    "finngen": 3
   },
   "nhanes_risk_tiers": {
     "Low": 1042,
@@ -21,5 +23,10 @@
     "Preconception Morbidity": 2337,
     "Maternal Health Care": 1776,
     "Stress": 444
+  },
+  "finngen_endpoints": {
+    "O15_PREECLAMPS": 1,
+    "O15_GESTAT_HYPERT": 1,
+    "O15_PRE_OR_ECLAMPSIA": 1
   }
 }

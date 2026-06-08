@@ -1,0 +1,41 @@
+prams_year,source_sheet,Oral Health,Unnamed: 1,Unnamed: 2,Unnamed: 3,Unnamed: 4,Unnamed: 5
+2016,Oral Health,Teeth cleaned during pregnancy by a dentist or dental hygienist,,,,,
+2016,Oral Health,Site Name,"N (Denominator)
+Unweighted Sample Size ","n  (Numerator) 
+Unweighted Frequency  ",Weighted % ,"Lower 95%
+Confidence Interval","Upper 95%
+Confidence Interval"
+2016,Oral Health,Sites aggregated*,35654,15920,44.6,43.8,45.4
+2016,Oral Health,Alaska,1166,521,47.7,44.2,51.3
+2016,Oral Health,Arkansas,890,283,36.2,31.6,41.1
+2016,Oral Health,Colorado,1620,768,46.8,43.4,50.3
+2016,Oral Health,Connecticut,1284,672,58.8,55.5,62
+2016,Oral Health,Delaware,925,406,43.5,40.2,46.8
+2016,Oral Health,Hawaii,1065,448,45.4,41.2,49.6
+2016,Oral Health,Illinois,1373,596,44.3,41.4,47.2
+2016,Oral Health,Iowa,970,491,55.5,51,59.9
+2016,Oral Health,Louisiana,878,310,36.2,33,39.6
+2016,Oral Health,Maine,800,364,41.9,37.8,46.1
+2016,Oral Health,Maryland,1159,610,52.3,49.1,55.6
+2016,Oral Health,Massachusetts,1306,667,54.9,51.5,58.2
+2016,Oral Health,Michigan,1783,789,48.7,45.7,51.6
+2016,Oral Health,Missouri,1056,450,43.5,40.1,46.9
+2016,Oral Health,Nebraska,1295,622,51.9,48.6,55.2
+2016,Oral Health,New Hampshire,562,299,54.5,49.6,59.4
+2016,Oral Health,New Jersey,1303,539,44.3,41.4,47.2
+2016,Oral Health,New Mexico,1160,527,44,41.2,46.8
+2016,Oral Health,New York City,1405,602,43.3,40.5,46.1
+2016,Oral Health,New York State,942,457,51.2,47.2,55.2
+2016,Oral Health,Oklahoma,1833,552,33.1,29.9,36.4
+2016,Oral Health,Pennsylvania,1036,532,52.5,49,56.1
+2016,Oral Health,Rhode Island,1131,620,56.6,53.4,59.7
+2016,Oral Health,Texas,1835,579,32.8,30.1,35.6
+2016,Oral Health,Utah,1389,677,52.3,49.1,55.5
+2016,Oral Health,Vermont,908,548,59.9,56.6,63.1
+2016,Oral Health,Virginia,674,304,44.7,40,49.6
+2016,Oral Health,Washington,1259,669,53.9,50.4,57.4
+2016,Oral Health,West Virginia,792,232,31.1,27.3,35.1
+2016,Oral Health,Wisconsin,1242,520,50.2,46.1,54.2
+2016,Oral Health,Wyoming,613,266,44.7,40.1,49.4
+2016,Oral Health,"The aggregate estimates are not nationally representative, but instead reflect the combined estimates from jurisdictions included in the dataset and the estimates are proportional to the number of live births in each jurisdiction",,,,,
+2016,Oral Health,"* PRAMS sites aggregated for 2016: Alaska, Arkansas, Colorado, Connecticut, Delaware, Hawaii, Illinois, Iowa, Louisiana, Maine, Maryland, Massachusetts, Michigan, Missouri, Nebraska, New Hampshire, New Jersey, New Mexico, New York City, New York State, Oklahoma, Pennsylvania, Rhode Island, Texas, Utah, Vermont, Virginia, Washington, West Virginia, Wisconsin, and Wyoming that met the required 55% response rate threshold for inclusion. ",,,,,

@@ -1,0 +1,9 @@
+{
+  "endpoint_count": 3,
+  "variant_rows": 0,
+  "endpoints_by_condition": {
+    "preeclampsia": 1,
+    "gestational_hypertension": 1,
+    "preeclampsia_or_eclampsia": 1
+  }
+}

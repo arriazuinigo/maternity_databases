@@ -1,0 +1,151 @@
+prams_year,source_sheet,Health Insurance Status One Month Before Pregnancy#,Unnamed: 1,Unnamed: 2,Unnamed: 3,Unnamed: 4,Unnamed: 5
+2020,Health Ins. Status Before Preg.,Private Insurance ,,,,,
+2020,Health Ins. Status Before Preg.,Site Name,"N (Denominator)
+Unweighted Sample Size ","n  (Numerator) 
+Unweighted Frequency  ",Weighted % ,"Lower 95%
+Confidence Interval","Upper 95%
+Confidence Interval"
+2020,Health Ins. Status Before Preg.,Sites aggregated*,40215,24047,61.8,61,62.5
+2020,Health Ins. Status Before Preg.,Alabama,636,417,61.7,58.7,64.6
+2020,Health Ins. Status Before Preg.,Alaska,1006,540,58.4,55.1,61.6
+2020,Health Ins. Status Before Preg.,Arizona,772,441,51.9,49.1,54.6
+2020,Health Ins. Status Before Preg.,Arkansas,889,445,56.2,51.1,61.1
+2020,Health Ins. Status Before Preg.,Colorado,1005,678,66.6,63,69.9
+2020,Health Ins. Status Before Preg.,Connecticut,1319,745,64,61.1,66.7
+2020,Health Ins. Status Before Preg.,Delaware,830,486,56.7,53,60.3
+2020,Health Ins. Status Before Preg.,District of Columbia,533,275,56.8,52.1,61.4
+2020,Health Ins. Status Before Preg.,Florida,1052,579,59.4,55.5,63
+2020,Health Ins. Status Before Preg.,Georgia,669,321,51.2,46.3,56
+2020,Health Ins. Status Before Preg.,Hawaii,1168,806,71.8,68.3,75.1
+2020,Health Ins. Status Before Preg.,Illinois,1161,752,63.1,59.9,66.1
+2020,Health Ins. Status Before Preg.,Iowa,698,419,69.2,64.5,73.6
+2020,Health Ins. Status Before Preg.,Kansas,1136,758,68.7,65.2,72
+2020,Health Ins. Status Before Preg.,Kentucky,779,422,56.8,52.2,61.4
+2020,Health Ins. Status Before Preg.,Louisiana,667,295,45.2,41.5,49
+2020,Health Ins. Status Before Preg.,Maine,873,588,66.3,62.5,69.8
+2020,Health Ins. Status Before Preg.,Maryland,958,651,68.3,64.4,71.9
+2020,Health Ins. Status Before Preg.,Massachusetts,1363,839,67.7,64.7,70.6
+2020,Health Ins. Status Before Preg.,Michigan,1357,736,59.9,56.8,62.9
+2020,Health Ins. Status Before Preg.,Minnesota,600,370,71.3,65.9,76.1
+2020,Health Ins. Status Before Preg.,Mississippi,983,513,54.9,50.8,58.9
+2020,Health Ins. Status Before Preg.,Missouri,922,619,66.2,62.6,69.7
+2020,Health Ins. Status Before Preg.,Montana,682,359,60.4,56.3,64.4
+2020,Health Ins. Status Before Preg.,Nebraska,1451,914,72.2,69.3,74.9
+2020,Health Ins. Status Before Preg.,New Hampshire,631,494,75.7,71.1,79.7
+2020,Health Ins. Status Before Preg.,New Jersey,1064,673,65.8,62.8,68.6
+2020,Health Ins. Status Before Preg.,New Mexico,1011,534,44.1,41.3,46.9
+2020,Health Ins. Status Before Preg.,New York City,1118,605,50.7,47.3,54.1
+2020,Health Ins. Status Before Preg.,North Dakota,755,428,77.5,73.8,80.9
+2020,Health Ins. Status Before Preg.,Oregon,1637,968,63.2,59.6,66.7
+2020,Health Ins. Status Before Preg.,Pennsylvania,1133,751,64.4,61.1,67.6
+2020,Health Ins. Status Before Preg.,Puerto Rico,870,312,38.2,34.5,42.1
+2020,Health Ins. Status Before Preg.,South Dakota,929,510,66.9,63.9,69.8
+2020,Health Ins. Status Before Preg.,Tennessee,595,342,59.9,54.5,65.1
+2020,Health Ins. Status Before Preg.,Utah,1372,1047,80.4,78.2,82.5
+2020,Health Ins. Status Before Preg.,Vermont,791,547,68.3,64.9,71.6
+2020,Health Ins. Status Before Preg.,Virginia,905,647,66.9,61.8,71.7
+2020,Health Ins. Status Before Preg.,Washington,1198,801,69.7,66.4,72.7
+2020,Health Ins. Status Before Preg.,West Virginia,588,270,48.1,43.2,53
+2020,Health Ins. Status Before Preg.,Wisconsin,1660,866,66.6,63.2,69.8
+2020,Health Ins. Status Before Preg.,Wyoming,449,284,66.4,60.6,71.8
+2020,Health Ins. Status Before Preg.,Medicaid or CHIP/SCHIP,,,,,
+2020,Health Ins. Status Before Preg.,Site Name,"N (Denominator)
+Unweighted Sample Size ","n  (Numerator) 
+Unweighted Frequency  ",Weighted % ,"Lower 95%
+Confidence Interval","Upper 95%
+Confidence Interval"
+2020,Health Ins. Status Before Preg.,Sites aggregated*,40215,10918,23.8,23.1,24.4
+2020,Health Ins. Status Before Preg.,Alabama,636,118,21.6,18.7,24.9
+2020,Health Ins. Status Before Preg.,Alaska,1006,348,30.3,27.4,33.4
+2020,Health Ins. Status Before Preg.,Arizona,772,225,33.5,30.6,36.4
+2020,Health Ins. Status Before Preg.,Arkansas,889,332,30.4,26,35.2
+2020,Health Ins. Status Before Preg.,Colorado,1005,205,21.2,18.4,24.5
+2020,Health Ins. Status Before Preg.,Connecticut,1319,430,27,24.4,29.7
+2020,Health Ins. Status Before Preg.,Delaware,830,240,31.7,28.2,35.3
+2020,Health Ins. Status Before Preg.,District of Columbia,533,205,33.9,29.6,38.4
+2020,Health Ins. Status Before Preg.,Florida,1052,251,19.9,17.2,23
+2020,Health Ins. Status Before Preg.,Georgia,669,144,18.3,15,22.3
+2020,Health Ins. Status Before Preg.,Hawaii,1168,310,23.5,20.5,26.8
+2020,Health Ins. Status Before Preg.,Illinois,1161,278,24.9,22.2,27.8
+2020,Health Ins. Status Before Preg.,Iowa,698,203,21.2,17.4,25.5
+2020,Health Ins. Status Before Preg.,Kansas,1136,178,13.9,11.5,16.6
+2020,Health Ins. Status Before Preg.,Kentucky,779,291,32.8,28.6,37.4
+2020,Health Ins. Status Before Preg.,Louisiana,667,293,42.1,38.5,45.8
+2020,Health Ins. Status Before Preg.,Maine,873,191,23.1,20,26.6
+2020,Health Ins. Status Before Preg.,Maryland,958,141,15.9,13,19.2
+2020,Health Ins. Status Before Preg.,Massachusetts,1363,435,27.5,24.7,30.5
+2020,Health Ins. Status Before Preg.,Michigan,1357,519,31.8,28.9,34.8
+2020,Health Ins. Status Before Preg.,Minnesota,600,133,13.1,9.7,17.3
+2020,Health Ins. Status Before Preg.,Mississippi,983,265,22.9,19.7,26.4
+2020,Health Ins. Status Before Preg.,Missouri,922,141,14.8,12.3,17.7
+2020,Health Ins. Status Before Preg.,Montana,682,249,29.9,26.3,33.8
+2020,Health Ins. Status Before Preg.,Nebraska,1451,223,11.2,9.4,13.3
+2020,Health Ins. Status Before Preg.,New Hampshire,631,105,17.9,14.4,22.1
+2020,Health Ins. Status Before Preg.,New Jersey,1064,233,19.5,17,22.1
+2020,Health Ins. Status Before Preg.,New Mexico,1011,342,41,38.1,44.1
+2020,Health Ins. Status Before Preg.,New York City,1118,395,37.8,34.5,41.2
+2020,Health Ins. Status Before Preg.,North Dakota,755,222,12.2,9.8,15.1
+2020,Health Ins. Status Before Preg.,Oregon,1637,476,27.4,24.1,30.9
+2020,Health Ins. Status Before Preg.,Pennsylvania,1133,253,23,20.2,26.1
+2020,Health Ins. Status Before Preg.,Puerto Rico,870,505,56.2,52.4,60
+2020,Health Ins. Status Before Preg.,South Dakota,929,188,14.3,12.3,16.5
+2020,Health Ins. Status Before Preg.,Tennessee,595,167,25.5,21.1,30.6
+2020,Health Ins. Status Before Preg.,Utah,1372,142,8.2,6.9,9.9
+2020,Health Ins. Status Before Preg.,Vermont,791,190,24.1,21.2,27.4
+2020,Health Ins. Status Before Preg.,Virginia,905,143,15.8,12.3,20
+2020,Health Ins. Status Before Preg.,Washington,1198,266,19.3,16.6,22.3
+2020,Health Ins. Status Before Preg.,West Virginia,588,286,44.9,40.1,49.8
+2020,Health Ins. Status Before Preg.,Wisconsin,1660,589,24.8,21.9,28
+2020,Health Ins. Status Before Preg.,Wyoming,449,68,11.8,8.5,16.3
+2020,Health Ins. Status Before Preg.,No insurance,,,,,
+2020,Health Ins. Status Before Preg.,Site Name,"N (Denominator)
+Unweighted Sample Size ","n  (Numerator) 
+Unweighted Frequency  ",Weighted % ,"Lower 95%
+Confidence Interval","Upper 95%
+Confidence Interval"
+2020,Health Ins. Status Before Preg.,Sites aggregated*,40215,5075,14,13.4,14.5
+2020,Health Ins. Status Before Preg.,Alabama,636,101,16.7,14.1,19.7
+2020,Health Ins. Status Before Preg.,Alaska,1006,118,11.3,9.2,13.7
+2020,Health Ins. Status Before Preg.,Arizona,772,106,14.7,12.3,17.5
+2020,Health Ins. Status Before Preg.,Arkansas,889,112,13.4,10.3,17.3
+2020,Health Ins. Status Before Preg.,Colorado,1005,121,12,9.8,14.7
+2020,Health Ins. Status Before Preg.,Connecticut,1319,144,9.1,7.6,10.8
+2020,Health Ins. Status Before Preg.,Delaware,830,91,10.2,8.2,12.5
+2020,Health Ins. Status Before Preg.,District of Columbia,533,21,4,2.5,6.4
+2020,Health Ins. Status Before Preg.,Florida,1052,222,20.7,17.7,24.1
+2020,Health Ins. Status Before Preg.,Georgia,669,204,30.5,26.2,35.1
+2020,Health Ins. Status Before Preg.,Hawaii,1168,52,4.7,3.3,6.8
+2020,Health Ins. Status Before Preg.,Illinois,1161,126,11.6,9.6,13.9
+2020,Health Ins. Status Before Preg.,Iowa,698,70,9.3,6.8,12.7
+2020,Health Ins. Status Before Preg.,Kansas,1136,200,17.5,14.8,20.5
+2020,Health Ins. Status Before Preg.,Kentucky,779,66,10.3,7.7,13.6
+2020,Health Ins. Status Before Preg.,Louisiana,667,79,12.7,10.3,15.6
+2020,Health Ins. Status Before Preg.,Maine,873,94,10.6,8.4,13.3
+2020,Health Ins. Status Before Preg.,Maryland,958,166,15.9,13.3,18.9
+2020,Health Ins. Status Before Preg.,Massachusetts,1363,70,4,2.9,5.5
+2020,Health Ins. Status Before Preg.,Michigan,1357,82,6.8,5.3,8.8
+2020,Health Ins. Status Before Preg.,Minnesota,600,56,7.2,4.7,11
+2020,Health Ins. Status Before Preg.,Mississippi,983,205,22.3,19,25.9
+2020,Health Ins. Status Before Preg.,Missouri,922,162,19,16.2,22.1
+2020,Health Ins. Status Before Preg.,Montana,682,74,9.7,7.5,12.6
+2020,Health Ins. Status Before Preg.,Nebraska,1451,314,16.6,14.5,19
+2020,Health Ins. Status Before Preg.,New Hampshire,631,31,6.1,4.1,9
+2020,Health Ins. Status Before Preg.,New Jersey,1064,131,12.4,10.5,14.5
+2020,Health Ins. Status Before Preg.,New Mexico,1011,126,14,11.9,16.4
+2020,Health Ins. Status Before Preg.,New York City,1118,117,11.5,9.4,13.9
+2020,Health Ins. Status Before Preg.,North Dakota,755,105,10.2,7.8,13.4
+2020,Health Ins. Status Before Preg.,Oregon,1637,193,9.4,7.7,11.5
+2020,Health Ins. Status Before Preg.,Pennsylvania,1133,129,12.5,10.5,15
+2020,Health Ins. Status Before Preg.,Puerto Rico,870,53,5.5,4,7.6
+2020,Health Ins. Status Before Preg.,South Dakota,929,231,18.8,16.3,21.5
+2020,Health Ins. Status Before Preg.,Tennessee,595,86,14.6,11.1,18.8
+2020,Health Ins. Status Before Preg.,Utah,1372,183,11.3,9.7,13.2
+2020,Health Ins. Status Before Preg.,Vermont,791,54,7.5,5.8,9.8
+2020,Health Ins. Status Before Preg.,Virginia,905,115,17.3,13.6,21.7
+2020,Health Ins. Status Before Preg.,Washington,1198,131,11.1,9.2,13.4
+2020,Health Ins. Status Before Preg.,West Virginia,588,32,7,4.8,10
+2020,Health Ins. Status Before Preg.,Wisconsin,1660,205,8.6,6.9,10.6
+2020,Health Ins. Status Before Preg.,Wyoming,449,97,21.8,17.2,27.1
+2020,Health Ins. Status Before Preg.,"The aggregate estimates are not nationally representative, but instead reflect the combined estimates from jurisdictions included in the dataset and the estimates are proportional to the number of live births in each jurisdiction",,,,,
+2020,Health Ins. Status Before Preg.,"*PRAMS sites aggregated for 2020: Alabama, Alaska, Arizona, Arkansas, Colorado, Connecticut, Delaware, District of Columbia, Florida, Georgia, Hawaii, Illinois, Iowa, Kansas, Kentucky, Louisiana, Maine, Maryland, Massachusetts, Michigan, Minnesota, Mississippi, Missouri, Montana, Nebraska, New Hampshire, New Jersey, New Mexico, New York City, North Dakota, Oregon, Pennsylvania, Puerto Rico, South Dakota, Tennessee, Utah, Vermont, Virginia, Washington, West Virginia, Wisconsin, and Wyoming that met the required 50% response rate threshold for inclusion.",,,,,
+2020,Health Ins. Status Before Preg.,"# Insurance coded as Medicaid or CHIP/SCHIP (Medicaid or state-named Medicaid program or Children’s Health Insurance Program (CHIP) or State Children’s Health Insurance Program (SCHIP)), Private (private only, any other insurance in combination with private, or TRICARE or other military insurance), or No insurance (no insurance or Indian Health Service (IHS) only; in Alaska, coverage by the Alaska Tribal Health System was part of the IHS response option). Other state-specific government plans or programs are not shown here.",,,,,

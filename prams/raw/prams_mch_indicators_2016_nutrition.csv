@@ -1,0 +1,41 @@
+prams_year,source_sheet,Nutrition ,Unnamed: 1,Unnamed: 2,Unnamed: 3,Unnamed: 4,Unnamed: 5
+2016,Nutrition,Multivitamin use ≥4 times a week during the month before pregnancy,,,,,
+2016,Nutrition,Site Name,"N (Denominator)
+Unweighted Sample Size ","n  (Numerator) 
+Unweighted Frequency  ",Weighted % ,"Lower 95%
+Confidence Interval","Upper 95%
+Confidence Interval"
+2016,Nutrition,Sites aggregated*,35812,14519,40.8,40,41.7
+2016,Nutrition,Alaska,1165,435,40.5,37,44
+2016,Nutrition,Arkansas,901,298,35.9,31.4,40.7
+2016,Nutrition,Colorado,1619,753,43.2,39.9,46.7
+2016,Nutrition,Connecticut,1286,543,47.8,44.5,51.1
+2016,Nutrition,Delaware,928,405,41.8,38.5,45.1
+2016,Nutrition,Hawaii,1070,394,40.4,36.3,44.6
+2016,Nutrition,Illinois,1378,618,44.6,41.7,47.5
+2016,Nutrition,Iowa,973,323,41.9,37.6,46.4
+2016,Nutrition,Louisiana,882,266,32.3,29.1,35.6
+2016,Nutrition,Maine,817,387,44.7,40.5,48.8
+2016,Nutrition,Maryland,1164,474,39.1,36,42.3
+2016,Nutrition,Massachusetts,1308,621,51.1,47.7,54.5
+2016,Nutrition,Michigan,1789,673,42.1,39.2,45
+2016,Nutrition,Missouri,1055,439,40.2,36.9,43.6
+2016,Nutrition,Nebraska,1296,538,43.4,40.2,46.7
+2016,Nutrition,New Hampshire,566,296,51,46.1,55.8
+2016,Nutrition,New Jersey,1301,559,44.6,41.7,47.5
+2016,Nutrition,New Mexico,1177,492,40.4,37.7,43.3
+2016,Nutrition,New York City,1419,573,39,36.3,41.7
+2016,Nutrition,New York State,942,452,43.4,39.5,47.4
+2016,Nutrition,Oklahoma,1834,555,34.4,31.2,37.8
+2016,Nutrition,Pennsylvania,1035,455,41.2,37.7,44.7
+2016,Nutrition,Rhode Island,1146,494,41.8,38.8,44.9
+2016,Nutrition,Texas,1842,626,33.9,31.2,36.7
+2016,Nutrition,Utah,1392,630,48.3,45.1,51.6
+2016,Nutrition,Vermont,917,445,45.9,42.7,49.2
+2016,Nutrition,Virginia,676,303,45.5,40.7,50.3
+2016,Nutrition,Washington,1266,514,44.2,40.8,47.7
+2016,Nutrition,West Virginia,798,256,31.9,28.2,35.9
+2016,Nutrition,Wisconsin,1258,463,46.7,42.7,50.8
+2016,Nutrition,Wyoming,612,239,41.1,36.6,45.7
+2016,Nutrition,"The aggregate estimates are not nationally representative, but instead reflect the combined estimates from jurisdictions included in the dataset and the estimates are proportional to the number of live births in each jurisdiction",,,,,
+2016,Nutrition,"* PRAMS sites aggregated for 2016: Alaska, Arkansas, Colorado, Connecticut, Delaware, Hawaii, Illinois, Iowa, Louisiana, Maine, Maryland, Massachusetts, Michigan, Missouri, Nebraska, New Hampshire, New Jersey, New Mexico, New York City, New York State, Oklahoma, Pennsylvania, Rhode Island, Texas, Utah, Vermont, Virginia, Washington, West Virginia, Wisconsin, and Wyoming that met the required 55% response rate threshold for inclusion. ",,,,,

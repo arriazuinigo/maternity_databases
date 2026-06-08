@@ -1,4 +1,4 @@
-"""Combine processed NHANES and PRAMS outputs into a shared datasource table."""
+"""Combine processed NHANES, PRAMS, and FinnGen outputs into one table."""
 
 from __future__ import annotations
 
@@ -16,14 +16,18 @@ def _empty_frame() -> pd.DataFrame:
     return pd.DataFrame()
 
 
-def load_processed(output_dir: Path = DEFAULT_OUT) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Load processed NHANES and PRAMS CSVs when they exist."""
+def load_processed(
+    output_dir: Path = DEFAULT_OUT,
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Load processed datasource CSVs when they exist."""
     nhanes_path = output_dir / "nhanes_processed.csv"
     prams_path = output_dir / "prams_processed.csv"
+    finngen_path = output_dir / "finngen_processed.csv"
 
     nhanes_df = pd.read_csv(nhanes_path) if nhanes_path.exists() else _empty_frame()
     prams_df = pd.read_csv(prams_path) if prams_path.exists() else _empty_frame()
-    return nhanes_df, prams_df
+    finngen_df = pd.read_csv(finngen_path) if finngen_path.exists() else _empty_frame()
+    return nhanes_df, prams_df, finngen_df
 
 
 def harmonize_nhanes(df: pd.DataFrame) -> pd.DataFrame:
@@ -110,13 +114,73 @@ def harmonize_prams(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def harmonize_finngen(df: pd.DataFrame) -> pd.DataFrame:
+    """Map FinnGen endpoint/variant rows into the shared datasource schema."""
+    if df.empty:
+        return _empty_frame()
+
+    record_level = (
+        df.get("record_level")
+        if "record_level" in df.columns
+        else pd.Series("gwas_endpoint", index=df.index)
+    )
+    value = df.get("pval") if "pval" in df.columns else df.get("period_prevalence_pct_risteys")
+    value_unit = pd.Series("p_value", index=df.index) if "pval" in df.columns else "period_prevalence_pct"
+
+    out = pd.DataFrame(
+        {
+            "source": "finngen",
+            "record_level": record_level,
+            "record_id": df.get("endpoint_id"),
+            "year": df.get("release"),
+            "location_abbr": "FI",
+            "location_desc": "Finland",
+            "topic": df.get("endpoint_name"),
+            "question": "GWAS summary statistic",
+            "response": df.get("condition_group"),
+            "value": value,
+            "value_unit": value_unit,
+            "sample_size": df.get("finnGen_female_cases_risteys"),
+            "age": pd.NA,
+            "bmi": pd.NA,
+            "mean_sbp": pd.NA,
+            "mean_dbp": pd.NA,
+            "total_cholesterol": pd.NA,
+            "hdl_cholesterol": pd.NA,
+            "hdp_any": pd.NA,
+            "preeclampsia_hx": df.get("condition_group").astype("string").str.contains(
+                "preeclampsia", na=False
+            )
+            if "condition_group" in df.columns
+            else pd.NA,
+            "gest_htn_hx": df.get("condition_group").astype("string").str.contains(
+                "gestational_hypertension", na=False
+            )
+            if "condition_group" in df.columns
+            else pd.NA,
+            "gest_dm_hx": pd.NA,
+            "current_htn": pd.NA,
+            "diabetes_hx": pd.NA,
+            "obese": pd.NA,
+            "dyslipidemia": pd.NA,
+            "confidence_limit_low": pd.NA,
+            "confidence_limit_high": pd.NA,
+            "stratification1": df.get("nearest_genes"),
+            "stratificationcategory1": df.get("rsids"),
+        }
+    )
+    return out
+
+
 def combine_datasources(
     nhanes_df: pd.DataFrame,
     prams_df: pd.DataFrame,
+    finngen_df: pd.DataFrame | None = None,
 ) -> tuple[pd.DataFrame, dict]:
     """Return a harmonized long-format table and summary metadata."""
+    finngen_df = finngen_df if finngen_df is not None else _empty_frame()
     combined = pd.concat(
-        [harmonize_nhanes(nhanes_df), harmonize_prams(prams_df)],
+        [harmonize_nhanes(nhanes_df), harmonize_prams(prams_df), harmonize_finngen(finngen_df)],
         ignore_index=True,
         sort=False,
     )
@@ -124,6 +188,7 @@ def combine_datasources(
     summary = {
         "nhanes_input_rows": int(len(nhanes_df)),
         "prams_input_rows": int(len(prams_df)),
+        "finngen_input_rows": int(len(finngen_df)),
         "combined_rows": int(len(combined)),
         "rows_by_source": {
             str(key): int(value)
@@ -145,14 +210,20 @@ def combine_datasources(
             for key, value in prams_df["topic"].value_counts().head(20).to_dict().items()
         }
 
+    if not finngen_df.empty and "endpoint_id" in finngen_df.columns:
+        summary["finngen_endpoints"] = {
+            str(key): int(value)
+            for key, value in finngen_df["endpoint_id"].value_counts().to_dict().items()
+        }
+
     return combined, summary
 
 
 def save_combined(output_dir: Path = DEFAULT_OUT) -> tuple[Path, Path]:
     """Load, combine, and save datasource outputs."""
     output_dir.mkdir(exist_ok=True)
-    nhanes_df, prams_df = load_processed(output_dir)
-    combined, summary = combine_datasources(nhanes_df, prams_df)
+    nhanes_df, prams_df, finngen_df = load_processed(output_dir)
+    combined, summary = combine_datasources(nhanes_df, prams_df, finngen_df)
 
     combined_path = output_dir / "heartbloom_combined_long.csv"
     summary_path = output_dir / "combined_datasource_summary.json"

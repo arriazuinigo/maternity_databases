@@ -1,0 +1,47 @@
+prams_year,source_sheet,Nutrition,Unnamed: 1,Unnamed: 2,Unnamed: 3,Unnamed: 4,Unnamed: 5
+2021,Nutrition,Multivitamin use ≥4 times a week during the month before pregnancy,,,,,
+2021,Nutrition,Site Name,"N (Denominator)
+Unweighted Sample Size ","n  (Numerator) 
+Unweighted Frequency  ",Weighted % ,"Lower 95%
+Confidence Interval","Upper 95%
+Confidence Interval"
+2021,Nutrition,Sites aggregated*,36316,16468,46,45.2,46.8
+2021,Nutrition,Alabama,690,241,34.3,30.8,37.9
+2021,Nutrition,Arkansas,836,305,38.5,33.6,43.6
+2021,Nutrition,Colorado,1260,658,52,48.9,55.1
+2021,Nutrition,Connecticut,1322,621,53.5,50.2,56.7
+2021,Nutrition,Delaware,824,386,45.7,42,49.4
+2021,Nutrition,District of Columbia,496,258,53,47.9,58
+2021,Nutrition,Georgia,781,328,41.1,36.7,45.6
+2021,Nutrition,Hawaii,1345,624,45.1,41.4,48.8
+2021,Nutrition,Illinois,1118,529,44.9,41.7,48.2
+2021,Nutrition,Kansas,1133,529,44.9,41.4,48.5
+2021,Nutrition,Louisiana,670,206,31.7,28.1,35.6
+2021,Nutrition,Maine,790,425,49.8,45.7,53.9
+2021,Nutrition,Massachusetts,1316,695,58.1,54.7,61.3
+2021,Nutrition,Michigan,1371,593,44.6,41.4,47.8
+2021,Nutrition,Minnesota,627,283,48.8,43.1,54.4
+2021,Nutrition,Mississippi,883,301,34.5,30.7,38.5
+2021,Nutrition,Missouri,828,362,42.4,38.6,46.4
+2021,Nutrition,Montana,1163,622,53.8,50.7,56.9
+2021,Nutrition,Nebraska,1226,526,48.3,44.7,51.9
+2021,Nutrition,New Jersey,934,512,55,51.6,58.4
+2021,Nutrition,New Mexico,1062,467,42.6,39.7,45.5
+2021,Nutrition,New York City,1253,573,44.8,41.6,48
+2021,Nutrition,New York State,862,424,46.4,42,50.9
+2021,Nutrition,North Dakota,584,271,51.2,46.6,55.8
+2021,Nutrition,Oklahoma,1458,489,37.2,33.5,41
+2021,Nutrition,Oregon,1865,859,48.9,45.5,52.3
+2021,Nutrition,Pennsylvania,923,459,47.6,43.7,51.5
+2021,Nutrition,Puerto Rico,962,264,27.4,24.3,30.7
+2021,Nutrition,South Dakota,1022,420,49.4,45.9,52.9
+2021,Nutrition,Tennessee,614,263,44.9,40.3,49.7
+2021,Nutrition,Utah,1253,618,52,48.8,55.2
+2021,Nutrition,Vermont,959,579,56.3,53.2,59.5
+2021,Nutrition,Virginia,934,467,45,39.7,50.4
+2021,Nutrition,Washington,1139,546,51,47.5,54.5
+2021,Nutrition,West Virginia,604,228,41.9,37.1,46.8
+2021,Nutrition,Wisconsin,762,330,53.4,48.8,58
+2021,Nutrition,Wyoming,447,207,46.5,41,52
+2021,Nutrition,"The aggregate estimates are not nationally representative, but instead reflect the combined estimates from jurisdictions included in the dataset and the estimates are proportional to the number of live births in each jurisdiction.",,,,,
+2021,Nutrition,"* PRAMS sites aggregated for 2021: Alabama, Arkansas, Colorado, Connecticut, Delaware, District of Columbia, Georgia, Hawaii, Illinois, Kansas, Louisiana, Maine, Massachusetts, Michigan, Minnesota, Mississippi, Missouri, Montana, Nebraska, New Jersey, New Mexico, New York City, New York State, North Dakota, Oklahoma, Oregon, Pennsylvania, Puerto Rico, South Dakota, Tennessee, Utah, Vermont, Virginia, Washington, West Virginia, Wisconsin, and Wyoming that met the required 50% response rate threshold for inclusion. ",,,,,

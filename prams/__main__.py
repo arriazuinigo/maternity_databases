@@ -6,7 +6,7 @@ import argparse
 from pathlib import Path
 
 from analysis import analyse_prams, plot_prams
-from prams import fetch_prams
+from prams import export_prams_raw_csv, fetch_prams
 
 
 def main() -> None:
@@ -30,9 +30,20 @@ def main() -> None:
         help="Output directory",
     )
     parser.add_argument("--no-plots", action="store_true", help="Skip charts")
+    parser.add_argument(
+        "--export-raw",
+        action="store_true",
+        help="Export available 2015-2026 raw PRAMS indicator workbooks to prams/raw",
+    )
     args = parser.parse_args()
 
     args.output_dir.mkdir(exist_ok=True)
+
+    if args.export_raw:
+        files, manifest = export_prams_raw_csv()
+        print(f"Raw PRAMS CSV files saved: {len(files)}")
+        print(f"Raw manifest saved -> {manifest}")
+
     df = fetch_prams(limit=args.prams_limit, max_rows=args.prams_max_rows)
     stats = analyse_prams(df)
     df.to_csv(args.output_dir / "prams_processed.csv", index=False)

@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 import time
+from pathlib import Path
+from urllib.parse import urljoin
 
 import pandas as pd
 import requests
 
 
 PRAMS_API = "https://data.cdc.gov/resource/ese6-rqpq.json"
+PRAMS_MCH_BASE_URL = "https://www.cdc.gov"
+RAW_DIR = Path(__file__).resolve().parent / "raw"
 
 PRAMS_RELEVANT_TOPICS = [
     "High Blood Pressure",
@@ -48,6 +52,109 @@ PRAMS_RENAME_COLS = {
     "break_out": "stratification1",
     "break_out_category": "stratificationcategory1",
 }
+
+PRAMS_MCH_INDICATOR_FILES = {
+    2016: "/prams/docs/mch-indicators/PRAMS-MCH-Indicators-2016-508.xlsx",
+    2017: "/prams/docs/mch-indicators/PRAMS-MCH-Indicators-2017-508.xlsx",
+    2018: "/prams/docs/mch-indicators/PRAMS-MCH-Indicators-2018-508.xlsx",
+    2019: "/prams/docs/mch-indicators/PRAMS-MCH-Indicators-2019-508.xlsx",
+    2020: "/prams/docs/mch-indicators/PRAMS-MCH-Indicators-2020-508.xlsx",
+    2021: "/prams/docs/mch-indicators/PRAMS-MCH-Indicators-2021-508.xlsx",
+    2022: "/prams/media/files/2024/08/PRAMS-MCH-Indicators-2022-508.xlsx",
+}
+
+PRAMS_UNAVAILABLE_YEARS = {
+    2015: "not_available_in_selected_mch_indicator_workbooks",
+    2023: "not_public_in_selected_mch_indicator_workbooks",
+    2024: "not_public_in_selected_mch_indicator_workbooks",
+    2025: "not_public_in_selected_mch_indicator_workbooks",
+    2026: "not_public_in_selected_mch_indicator_workbooks",
+}
+
+
+def _slug(text: str) -> str:
+    safe = []
+    for char in text.lower().strip():
+        safe.append(char if char.isalnum() else "_")
+    return "_".join("".join(safe).split("_")) or "sheet"
+
+
+def _download_file(url: str, path: Path) -> None:
+    response = requests.get(url, timeout=60, headers={"User-Agent": "HeartBloom-Research/1.0"})
+    response.raise_for_status()
+    path.write_bytes(response.content)
+
+
+def export_prams_raw_csv(
+    start_year: int = 2015,
+    end_year: int = 2026,
+    raw_dir: Path = RAW_DIR,
+) -> tuple[list[Path], Path]:
+    """Download CDC PRAMS MCH indicator workbooks and convert sheets to CSV."""
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    written: list[Path] = []
+    manifest_rows: list[dict] = []
+
+    for year, relative_url in PRAMS_MCH_INDICATOR_FILES.items():
+        if year < start_year or year > end_year:
+            continue
+
+        url = urljoin(PRAMS_MCH_BASE_URL, relative_url)
+        workbook_path = raw_dir / f"prams_mch_indicators_{year}.xlsx"
+        status = "download_failed"
+
+        try:
+            _download_file(url, workbook_path)
+            workbook = pd.ExcelFile(workbook_path)
+            for sheet in workbook.sheet_names:
+                df = pd.read_excel(workbook, sheet_name=sheet)
+                df.insert(0, "prams_year", year)
+                df.insert(1, "source_sheet", sheet)
+                csv_path = raw_dir / f"prams_mch_indicators_{year}_{_slug(sheet)}.csv"
+                df.to_csv(csv_path, index=False)
+                written.append(csv_path)
+                manifest_rows.append(
+                    {
+                        "source": "prams",
+                        "year": year,
+                        "sheet": sheet,
+                        "url": url,
+                        "csv_path": str(csv_path),
+                        "rows": len(df),
+                        "status": "saved",
+                    }
+                )
+            status = "saved"
+        except Exception as exc:
+            manifest_rows.append(
+                {
+                    "source": "prams",
+                    "year": year,
+                    "sheet": "",
+                    "url": url,
+                    "csv_path": "",
+                    "rows": 0,
+                    "status": f"{status}: {exc}",
+                }
+            )
+
+    for year, status in PRAMS_UNAVAILABLE_YEARS.items():
+        if start_year <= year <= end_year:
+            manifest_rows.append(
+                {
+                    "source": "prams",
+                    "year": year,
+                    "sheet": "",
+                    "url": "",
+                    "csv_path": "",
+                    "rows": 0,
+                    "status": status,
+                }
+            )
+
+    manifest_path = raw_dir / "prams_raw_manifest_2015_2026.csv"
+    pd.DataFrame(manifest_rows).to_csv(manifest_path, index=False)
+    return written, manifest_path
 
 
 def fetch_prams(
