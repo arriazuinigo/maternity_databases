@@ -1,4 +1,4 @@
-"""Analysis, scoring, and reporting helpers for MIMO_score datasets."""
+"""Analysis and reporting helpers for MIMO_SCORE datasets."""
 
 from __future__ import annotations
 
@@ -15,76 +15,6 @@ try:
     HAS_MPL = True
 except ImportError:
     HAS_MPL = False
-
-
-def score_patients(patients: list[dict]) -> pd.DataFrame:
-    """
-    Apply the MIMO_score risk score to a list of patient dictionaries.
-
-    Returns a DataFrame with risk_score, risk_tier, and followup_months.
-    """
-    rows = []
-    for patient in patients:
-        score = 0
-
-        if patient.get("preeclampsia_hx"):
-            score += 3
-        if patient.get("gest_htn_hx"):
-            score += 2
-        if patient.get("gest_dm_hx"):
-            score += 1
-
-        sbp = patient.get("mean_sbp") or patient.get("sbp")
-        dbp = patient.get("mean_dbp") or patient.get("dbp")
-        on_meds = patient.get("antihypertensive_meds")
-        if (sbp and sbp >= 130) or (dbp and dbp >= 80) or on_meds:
-            score += 2
-        elif patient.get("current_htn"):
-            score += 2
-
-        if patient.get("diabetes_hx"):
-            score += 1
-
-        if patient.get("depression_phq9_moderate") or patient.get("depression_hx"):
-            score += 1
-
-        bmi = patient.get("bmi") or patient.get("BMXBMI")
-        if (bmi and bmi >= 30) or patient.get("obese"):
-            score += 1
-
-        total_cholesterol = patient.get("total_cholesterol")
-        hdl_cholesterol = patient.get("hdl_cholesterol")
-        if (total_cholesterol and total_cholesterol >= 240) or (
-            hdl_cholesterol and hdl_cholesterol < 50
-        ):
-            score += 1
-
-        age = patient.get("age") or patient.get("RIDAGEYR", 30)
-        if age >= 45:
-            score += 2
-        elif age >= 35:
-            score += 1
-
-        if patient.get("n_pregnancies", 1) >= 2 and patient.get("hdp_any"):
-            score += 1
-
-        if score <= 2:
-            tier, followup_months = "Low", 12
-        elif score <= 5:
-            tier, followup_months = "Moderate", 6
-        else:
-            tier, followup_months = "High", 3
-
-        rows.append(
-            {
-                **patient,
-                "risk_score": score,
-                "risk_tier": tier,
-                "followup_months": followup_months,
-            }
-        )
-
-    return pd.DataFrame(rows)
 
 
 def analyse_nhanes(df: pd.DataFrame) -> dict:
@@ -237,7 +167,7 @@ def plot_nhanes(df: pd.DataFrame, out_dir: Path) -> None:
     palette = {"Low": "#1D9E75", "Moderate": "#EF9F27", "High": "#D85A30"}
     fig, axes = plt.subplots(2, 2, figsize=(12, 9))
     fig.suptitle(
-        "MIMO_score - NHANES Pregnancy History CV Risk Dashboard",
+        "MIMO_SCORE - NHANES Pregnancy History CV Risk Dashboard",
         fontsize=14,
         fontweight="bold",
         y=0.98,
@@ -283,7 +213,7 @@ def plot_nhanes(df: pd.DataFrame, out_dir: Path) -> None:
     )
     ax.axvline(2.5, color="#1D9E75", linestyle="--", linewidth=1, label="Low/Moderate")
     ax.axvline(5.5, color="#EF9F27", linestyle="--", linewidth=1, label="Moderate/High")
-    ax.set_title("MIMO_score risk score distribution")
+    ax.set_title("MIMO_SCORE risk score distribution")
     ax.set_xlabel("Score")
     ax.set_ylabel("Count")
     ax.legend(fontsize=8)
@@ -339,55 +269,6 @@ def plot_prams(df: pd.DataFrame, out_dir: Path) -> None:
     plt.close(fig)
 
 
-def demo_patients() -> list[dict]:
-    """Return example patients for the batch scorer demo."""
-    return [
-        {
-            "id": "P001",
-            "age": 32,
-            "preeclampsia_hx": True,
-            "current_htn": True,
-            "diabetes_hx": False,
-            "bmi": 27,
-            "total_cholesterol": 220,
-            "hdl_cholesterol": 48,
-            "depression_phq9_moderate": True,
-        },
-        {
-            "id": "P002",
-            "age": 28,
-            "gest_htn_hx": True,
-            "current_htn": False,
-            "diabetes_hx": False,
-            "bmi": 24,
-            "total_cholesterol": 185,
-            "hdl_cholesterol": 62,
-        },
-        {
-            "id": "P003",
-            "age": 44,
-            "preeclampsia_hx": True,
-            "current_htn": True,
-            "diabetes_hx": True,
-            "bmi": 33,
-            "total_cholesterol": 255,
-            "hdl_cholesterol": 42,
-            "n_pregnancies": 3,
-            "hdp_any": True,
-        },
-        {
-            "id": "P004",
-            "age": 25,
-            "preeclampsia_hx": False,
-            "current_htn": False,
-            "diabetes_hx": False,
-            "bmi": 22,
-            "total_cholesterol": 175,
-            "hdl_cholesterol": 70,
-        },
-    ]
-
-
 def analyse_processed_outputs(
     output_dir: Path = Path("MIMO_score_output"),
     no_plots: bool = False,
@@ -428,7 +309,7 @@ def analyse_processed_outputs(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Analyze processed MIMO_score outputs")
+    parser = argparse.ArgumentParser(description="Analyze processed MIMO_SCORE outputs")
     parser.add_argument(
         "--output-dir",
         type=Path,

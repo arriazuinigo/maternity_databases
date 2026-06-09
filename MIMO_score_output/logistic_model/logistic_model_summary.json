@@ -1,0 +1,105 @@
+{
+  "model": "logistic_regression",
+  "target": "risk_tier == High from the current rule-based MIMO_SCORE",
+  "clinical_outcome_warning": "This model predicts the existing rule-based high-risk tier. It is not trained on future cardiovascular events.",
+  "rows": 8703,
+  "train_rows": 6528,
+  "test_rows": 2175,
+  "features": [
+    {
+      "column": "RIDAGEYR",
+      "label": "Age"
+    },
+    {
+      "column": "recent_postpartum_12mo",
+      "label": "Recent postpartum <=12 mo"
+    },
+    {
+      "column": "gest_dm_hx",
+      "label": "Gestational diabetes history"
+    },
+    {
+      "column": "systolic_bp_mean",
+      "label": "Systolic BP"
+    },
+    {
+      "column": "diastolic_bp_mean",
+      "label": "Diastolic BP"
+    },
+    {
+      "column": "heart_rate_bpm_mean",
+      "label": "Heart rate"
+    },
+    {
+      "column": "elevated_heart_rate",
+      "label": "Heart rate >100 bpm"
+    },
+    {
+      "column": "hbp_medication_current",
+      "label": "Current HBP medication"
+    },
+    {
+      "column": "diabetes_hx",
+      "label": "Diabetes history"
+    },
+    {
+      "column": "BMXBMI",
+      "label": "BMI"
+    },
+    {
+      "column": "obese",
+      "label": "Obesity"
+    },
+    {
+      "column": "LBXTC",
+      "label": "Total cholesterol"
+    },
+    {
+      "column": "LBDHDD",
+      "label": "HDL cholesterol"
+    },
+    {
+      "column": "dyslipidemia",
+      "label": "Dyslipidemia"
+    },
+    {
+      "column": "phq9_score",
+      "label": "PHQ-9 score"
+    },
+    {
+      "column": "depression_phq9_moderate",
+      "label": "PHQ-9 depression >=10"
+    },
+    {
+      "column": "live_birth_count",
+      "label": "Live birth count"
+    },
+    {
+      "column": "months_since_delivery",
+      "label": "Months since delivery"
+    }
+  ],
+  "intercept": -4.507384,
+  "low_tier_probability_threshold": 0.000785,
+  "high_tier_probability_threshold": 0.454646,
+  "test_metrics": {
+    "tp": 361,
+    "tn": 1678,
+    "fp": 77,
+    "fn": 59,
+    "accuracy": 0.9375,
+    "precision": 0.8242,
+    "sensitivity": 0.8595,
+    "specificity": 0.9561,
+    "f1": 0.8415,
+    "brier_score": 0.0445,
+    "auc": 0.9795,
+    "pearson_probability_vs_rule_score": 0.7196,
+    "spearman_probability_vs_rule_score": 0.8942
+  },
+  "outputs": {
+    "scored_rows": "MIMO_score_output/logistic_model/logistic_scored_nhanes.csv",
+    "coefficients": "MIMO_score_output/logistic_model/logistic_model_coefficients.csv",
+    "comparison": "comparison/logistic_vs_rule_score_comparison.csv"
+  }
+}

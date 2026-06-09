@@ -1,0 +1,36 @@
+{
+  "model": "calibrated_gradient_boosting",
+  "target": "rule_based_low_moderate_high_tier",
+  "rows": 8703,
+  "train_rows": 5223,
+  "calibration_rows": 1740,
+  "test_rows": 1740,
+  "feature_count": 18,
+  "n_estimators": 80,
+  "learning_rate": 0.08,
+  "temperature": 0.498734,
+  "metrics": {
+    "accuracy": 0.7201,
+    "macro_f1": 0.6702,
+    "mean_absolute_tier_error": 0.281,
+    "per_class": {
+      "Low": {
+        "precision": 0.7806,
+        "recall": 0.7288,
+        "f1": 0.7538
+      },
+      "Moderate": {
+        "precision": 0.6706,
+        "recall": 0.8596,
+        "f1": 0.7534
+      },
+      "High": {
+        "precision": 0.907,
+        "recall": 0.3482,
+        "f1": 0.5032
+      }
+    },
+    "brier_score_multiclass": 0.3908
+  },
+  "clinical_outcome_warning": "This model predicts the current rule-based MIMO_SCORE tiers, not future cardiovascular events."
+}

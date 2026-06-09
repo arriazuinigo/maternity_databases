@@ -1,0 +1,35 @@
+{
+  "model": "kmeans",
+  "target": "unsupervised_clusters_mapped_to_rule_tiers",
+  "rows": 8703,
+  "k": 3,
+  "inertia": 134457.3846,
+  "metrics_after_cluster_to_tier_mapping": {
+    "accuracy": 0.4598,
+    "macro_f1": 0.4338,
+    "mean_absolute_tier_error": 0.5619,
+    "per_class": {
+      "Low": {
+        "precision": 0.4941,
+        "recall": 0.9025,
+        "f1": 0.6386
+      },
+      "Moderate": {
+        "precision": 0.3815,
+        "recall": 0.0747,
+        "f1": 0.1249
+      },
+      "High": {
+        "precision": 0.4243,
+        "recall": 0.7342,
+        "f1": 0.5378
+      }
+    }
+  },
+  "cluster_to_tier": {
+    "2": "Low",
+    "0": "Moderate",
+    "1": "High"
+  },
+  "clinical_outcome_warning": "K-means is unsupervised and exploratory. Cluster-to-tier labels are assigned after fitting by average rule score, not learned from future outcomes."
+}

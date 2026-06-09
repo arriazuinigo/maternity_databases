@@ -174,7 +174,7 @@ def build_nhanes_comparison(
                     "value": int(count),
                     "value_unit": "persons",
                     "n_cases": int(count),
-                    "notes": "MIMO_score risk tier derived in pipeline.",
+                    "notes": "MIMO_SCORE risk tier derived in pipeline.",
                 }
             )
 
@@ -498,7 +498,7 @@ def main() -> None:
         "--output-dir",
         type=Path,
         default=OUTPUT_DIR,
-        help="Directory containing processed MIMO_score CSVs",
+        help="Directory containing processed MIMO_SCORE CSVs",
     )
     args = parser.parse_args()
 

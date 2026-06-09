@@ -44,7 +44,7 @@ def harmonize_nhanes(df: pd.DataFrame) -> pd.DataFrame:
             "location_abbr": pd.NA,
             "location_desc": pd.NA,
             "topic": "Individual cardiovascular risk",
-            "question": "MIMO_score risk score",
+            "question": "MIMO_SCORE risk score",
             "response": df.get("risk_tier"),
             "value": df.get("risk_score"),
             "value_unit": "score",
@@ -278,7 +278,7 @@ def save_combined(output_dir: Path = DEFAULT_OUT) -> tuple[Path, Path]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Combine processed MIMO_score datasources")
+    parser = argparse.ArgumentParser(description="Combine processed MIMO_SCORE datasources")
     parser.add_argument(
         "--output-dir",
         type=Path,

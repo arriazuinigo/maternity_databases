@@ -1,0 +1,5 @@
+model,target,rows,test_rows,accuracy,macro_f1,mean_absolute_tier_error,brier_score_multiclass,output_dir
+ordinal_logistic,rule_based_low_moderate_high_tier,8703,2175.0,0.8639,0.861,0.1361,0.1918,MIMO_score_output/models/ordinal_logistic
+calibrated_gradient_boosting,rule_based_low_moderate_high_tier,8703,1740.0,0.7201,0.6702,0.281,0.3908,MIMO_score_output/models/gradient_boosting
+explainable_gam,rule_based_low_moderate_high_tier,8703,2175.0,0.92,0.9143,0.08,0.1318,MIMO_score_output/models/explainable_gam
+kmeans,unsupervised_clusters_mapped_to_rule_tiers,8703,,0.4598,0.4338,0.5619,,MIMO_score_output/models/kmeans

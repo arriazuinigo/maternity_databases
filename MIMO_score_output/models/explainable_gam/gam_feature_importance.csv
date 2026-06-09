@@ -1,0 +1,19 @@
+feature,label,importance,bin_count
+RIDAGEYR,Age,20.463415,6
+systolic_bp_mean,Systolic BP,14.090359,6
+diastolic_bp_mean,Diastolic BP,11.454229,6
+hbp_medication_current,Current HBP medication,8.000315,2
+diabetes_hx,Diabetes history,6.90517,2
+dyslipidemia,Dyslipidemia,6.303067,2
+obese,Obesity,5.935992,2
+gest_dm_hx,Gestational diabetes history,5.738739,2
+depression_phq9_moderate,PHQ-9 depression >=10,5.043928,2
+BMXBMI,BMI,3.696719,6
+elevated_heart_rate,Heart rate >100 bpm,2.856316,2
+months_since_delivery,Months since delivery,2.520493,6
+phq9_score,PHQ-9 score,2.318251,6
+LBDHDD,HDL cholesterol,2.216721,6
+LBXTC,Total cholesterol,1.849209,6
+recent_postpartum_12mo,Recent postpartum <=12 mo,1.813904,2
+heart_rate_bpm_mean,Heart rate,1.774972,6
+live_birth_count,Live birth count,1.656991,5

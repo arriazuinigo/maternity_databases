@@ -1,4 +1,4 @@
-# MIMO_score Run Guide
+# MIMO_SCORE Run Guide
 
 This guide uses the system Python directly, with no virtual environment.
 
@@ -29,7 +29,6 @@ Main outputs:
 - `MIMO_score_output/prams_processed.csv`
 - `MIMO_score_output/finngen_endpoint_manifest.csv`
 - `MIMO_score_output/finngen_processed.csv`
-- `MIMO_score_output/scored_patients_demo.csv`
 - `MIMO_score_output/pipeline_summary.json`
 - `MIMO_score_output/MIMO_score_combined_long.csv`
 
@@ -141,6 +140,60 @@ Creates or refreshes:
 - `MIMO_score_output/risk_analysis/heart_rate_score_effect.png`
 - `MIMO_score_output/risk_analysis/depression_score_effect.png`
 
+### Rebuild Logistic Regression Comparison
+
+```bash
+/usr/local/bin/python3 logistic_risk_model.py
+```
+
+Creates or refreshes:
+
+- `MIMO_score_output/logistic_model/logistic_scored_nhanes.csv`
+- `MIMO_score_output/logistic_model/logistic_model_summary.json`
+- `MIMO_score_output/logistic_model/logistic_model_coefficients.csv`
+- `MIMO_score_output/logistic_model/logistic_model_report.md`
+- `MIMO_score_output/logistic_model/logistic_roc_curve.png`
+- `MIMO_score_output/logistic_model/logistic_calibration_curve.png`
+- `MIMO_score_output/logistic_model/logistic_coefficients.png`
+- `MIMO_score_output/logistic_model/logistic_probability_by_rule_tier.png`
+- `MIMO_score_output/logistic_model/logistic_rule_score_scatter.png`
+- `MIMO_score_output/logistic_model/logistic_confusion_matrix.png`
+- `MIMO_score_output/logistic_model/logistic_tier_distribution_comparison.png`
+- `comparison/logistic_vs_rule_score_comparison.csv`
+
+The logistic model predicts the current rule-based `High` MIMO_SCORE tier. It is a comparison model, not a validated future CVD outcome model.
+
+### Rebuild Four-Model Suite
+
+```bash
+/usr/local/bin/python3 -m models.run_all
+/usr/local/bin/python3 -m models.compare_models
+```
+
+Creates or refreshes:
+
+- `MIMO_score_output/models/ordinal_logistic/`
+- `MIMO_score_output/models/gradient_boosting/`
+- `MIMO_score_output/models/explainable_gam/`
+- `MIMO_score_output/models/kmeans/`
+- `comparison/model_suite_comparison.csv`
+- `MIMO_score_output/models/model_suite_comparison_report.md`
+- `MIMO_score_output/models/model_suite_accuracy.png`
+- `MIMO_score_output/models/model_suite_macro_f1.png`
+- `MIMO_score_output/models/model_suite_tier_error.png`
+- `MIMO_score_output/models/model_suite_brier_score.png`
+
+Run individual models:
+
+```bash
+/usr/local/bin/python3 -m models.ordinal_logistic.model
+/usr/local/bin/python3 -m models.gradient_boosting.model
+/usr/local/bin/python3 -m models.explainable_gam.model
+/usr/local/bin/python3 -m models.kmeans.model
+```
+
+These models compare against the current rule-based Low / Moderate / High MIMO_SCORE tiers. They are not trained on future cardiovascular events.
+
 ## Recommended Full Workflow
 
 ```bash
@@ -150,4 +203,7 @@ Creates or refreshes:
 /usr/local/bin/python3 combine_datasources.py
 /usr/local/bin/python3 prepare_comparison_datasets.py
 /usr/local/bin/python3 my_info/risk_score_population_analysis.py
+/usr/local/bin/python3 logistic_risk_model.py
+/usr/local/bin/python3 -m models.run_all
+/usr/local/bin/python3 -m models.compare_models
 ```

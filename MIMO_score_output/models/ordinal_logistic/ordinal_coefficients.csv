@@ -1,0 +1,19 @@
+feature,label,coefficient_low_vs_higher,coefficient_high_vs_lower,max_abs_coefficient
+RIDAGEYR,Age,2.099626,1.251016,2.099626
+hbp_medication_current,Current HBP medication,1.933684,1.011956,1.933684
+obese,Obesity,1.279424,1.860701,1.860701
+dyslipidemia,Dyslipidemia,1.49473,1.576634,1.576634
+systolic_bp_mean,Systolic BP,1.404017,0.564746,1.404017
+diabetes_hx,Diabetes history,1.272724,1.191838,1.272724
+diastolic_bp_mean,Diastolic BP,1.227456,0.475798,1.227456
+depression_phq9_moderate,PHQ-9 depression >=10,0.782705,0.887056,0.887056
+gest_dm_hx,Gestational diabetes history,0.869811,0.611472,0.869811
+recent_postpartum_12mo,Recent postpartum <=12 mo,-0.259264,-0.398387,0.398387
+elevated_heart_rate,Heart rate >100 bpm,0.355075,0.376747,0.376747
+months_since_delivery,Months since delivery,-0.134394,-0.303935,0.303935
+phq9_score,PHQ-9 score,0.272193,0.061519,0.272193
+LBXTC,Total cholesterol,0.223652,0.057455,0.223652
+LBDHDD,HDL cholesterol,0.163956,-0.108643,0.163956
+BMXBMI,BMI,0.104019,-0.01041,0.104019
+heart_rate_bpm_mean,Heart rate,-0.069737,-0.000464,0.069737
+live_birth_count,Live birth count,0.020013,-0.055405,0.055405

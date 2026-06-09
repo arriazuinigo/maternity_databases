@@ -1,0 +1,19 @@
+feature,label,coefficient_standardized,odds_ratio_per_sd,median_imputation,training_mean,training_std
+obese,Obesity,1.968719,7.1615,0.0,0.4691,0.4991
+dyslipidemia,Dyslipidemia,1.629935,5.1035,0.0,0.3992,0.4898
+RIDAGEYR,Age,1.324795,3.7614,52.0,51.4203,15.9913
+diabetes_hx,Diabetes history,1.245077,3.4732,0.0,0.14,0.347
+hbp_medication_current,Current HBP medication,1.059802,2.8858,0.0,0.2796,0.4488
+depression_phq9_moderate,PHQ-9 depression >=10,0.951896,2.5906,0.0,0.115,0.3191
+gest_dm_hx,Gestational diabetes history,0.668089,1.9505,0.0,0.0722,0.2588
+systolic_bp_mean,Systolic BP,0.608123,1.837,120.0,123.4031,19.6109
+diastolic_bp_mean,Diastolic BP,0.538689,1.7138,72.0,72.2767,11.9225
+recent_postpartum_12mo,Recent postpartum <=12 mo,-0.505384,0.6033,0.0,0.0299,0.1702
+months_since_delivery,Months since delivery,-0.443887,0.6415,12.0,12.0063,1.7464
+elevated_heart_rate,Heart rate >100 bpm,0.43683,1.5478,0.0,0.0127,0.112
+LBDHDD,HDL cholesterol,-0.149811,0.8609,55.0,57.5637,15.9552
+LBXTC,Total cholesterol,0.118787,1.1261,189.0,192.1403,38.9488
+BMXBMI,BMI,-0.057423,0.9442,29.5,30.7413,7.9518
+live_birth_count,Live birth count,-0.048372,0.9528,2.0,2.5025,1.2339
+phq9_score,PHQ-9 score,0.025473,1.0258,2.0,3.8926,4.586
+heart_rate_bpm_mean,Heart rate,0.001274,1.0013,72.0,72.384,10.8162
