@@ -1,4 +1,4 @@
-"""Run the NHANES-only HeartBloom pipeline."""
+"""Run the NHANES-only MIMO_score pipeline."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ def main() -> None:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("heartbloom_output"),
+        default=Path("MIMO_score_output"),
         help="Output directory",
     )
     parser.add_argument("--no-plots", action="store_true", help="Skip charts")
@@ -53,6 +53,10 @@ def main() -> None:
         f"{stats['gest_dm_n']:,} ({stats['gest_dm_pct']}%)"
     )
     print(f"  Current hypertension         : {stats['current_htn_n']:,} ({stats['current_htn_pct']}%)")
+    print(
+        f"  PHQ-9 depression >=10        : "
+        f"{stats['depression_phq9_moderate_n']:,} ({stats['depression_phq9_moderate_pct']}%)"
+    )
     print(
         f"  Elevated heart rate >100 bpm : "
         f"{stats['elevated_heart_rate_n']:,} ({stats['elevated_heart_rate_pct']}%)"

@@ -1,4 +1,4 @@
-"""Run the PRAMS-only HeartBloom pipeline."""
+"""Run the PRAMS-only MIMO_score pipeline."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ def main() -> None:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("heartbloom_output"),
+        default=Path("MIMO_score_output"),
         help="Output directory",
     )
     parser.add_argument("--no-plots", action="store_true", help="Skip charts")

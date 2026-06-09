@@ -9,7 +9,7 @@ from pathlib import Path
 import pandas as pd
 
 
-DEFAULT_OUT = Path("heartbloom_output")
+DEFAULT_OUT = Path("MIMO_score_output")
 
 
 def _empty_frame() -> pd.DataFrame:
@@ -44,7 +44,7 @@ def harmonize_nhanes(df: pd.DataFrame) -> pd.DataFrame:
             "location_abbr": pd.NA,
             "location_desc": pd.NA,
             "topic": "Individual cardiovascular risk",
-            "question": "HeartBloom risk score",
+            "question": "MIMO_score risk score",
             "response": df.get("risk_tier"),
             "value": df.get("risk_score"),
             "value_unit": "score",
@@ -63,6 +63,10 @@ def harmonize_nhanes(df: pd.DataFrame) -> pd.DataFrame:
             "heart_rate_bpm_mean": df.get("heart_rate_bpm_mean"),
             "heart_rate_bpm_high": df.get("heart_rate_bpm_high"),
             "elevated_heart_rate": df.get("elevated_heart_rate"),
+            "phq9_score": df.get("phq9_score"),
+            "phq9_complete": df.get("phq9_complete"),
+            "phq9_severity": df.get("phq9_severity"),
+            "depression_phq9_moderate": df.get("depression_phq9_moderate"),
             "total_cholesterol": df.get("LBXTC"),
             "hdl_cholesterol": df.get("LBDHDD"),
             "hdp_any": df.get("hdp_any"),
@@ -115,6 +119,10 @@ def harmonize_prams(df: pd.DataFrame) -> pd.DataFrame:
             "heart_rate_bpm_mean": pd.NA,
             "heart_rate_bpm_high": pd.NA,
             "elevated_heart_rate": pd.NA,
+            "phq9_score": pd.NA,
+            "phq9_complete": pd.NA,
+            "phq9_severity": pd.NA,
+            "depression_phq9_moderate": pd.NA,
             "total_cholesterol": pd.NA,
             "hdl_cholesterol": pd.NA,
             "hdp_any": pd.NA,
@@ -175,6 +183,10 @@ def harmonize_finngen(df: pd.DataFrame) -> pd.DataFrame:
             "heart_rate_bpm_mean": pd.NA,
             "heart_rate_bpm_high": pd.NA,
             "elevated_heart_rate": pd.NA,
+            "phq9_score": pd.NA,
+            "phq9_complete": pd.NA,
+            "phq9_severity": pd.NA,
+            "depression_phq9_moderate": pd.NA,
             "total_cholesterol": pd.NA,
             "hdl_cholesterol": pd.NA,
             "hdp_any": pd.NA,
@@ -255,7 +267,7 @@ def save_combined(output_dir: Path = DEFAULT_OUT) -> tuple[Path, Path]:
     nhanes_df, prams_df, finngen_df = load_processed(output_dir)
     combined, summary = combine_datasources(nhanes_df, prams_df, finngen_df)
 
-    combined_path = output_dir / "heartbloom_combined_long.csv"
+    combined_path = output_dir / "MIMO_score_combined_long.csv"
     summary_path = output_dir / "combined_datasource_summary.json"
 
     combined.to_csv(combined_path, index=False)
@@ -266,7 +278,7 @@ def save_combined(output_dir: Path = DEFAULT_OUT) -> tuple[Path, Path]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Combine processed HeartBloom datasources")
+    parser = argparse.ArgumentParser(description="Combine processed MIMO_score datasources")
     parser.add_argument(
         "--output-dir",
         type=Path,

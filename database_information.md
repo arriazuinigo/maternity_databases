@@ -30,7 +30,7 @@ They cannot be directly joined by patient ID, because they do not share people.
 
 NHANES is the most useful source for your actual risk-scoring model.
 
-It has person-level rows. Each row is an individual respondent. For HeartBloom, the useful columns are:
+It has person-level rows. Each row is an individual respondent. For MIMO_score, the useful columns are:
 
 ```text
 RIDAGEYR      age
@@ -47,15 +47,16 @@ LBDHDD        HDL cholesterol
 BMXBMI        BMI
 BMXWAIST      waist circumference
 DIQ010        diabetes history
+DPQ010-DPQ090 PHQ-9 depression screener items
 ```
 
 The processed file:
 
 ```text
-heartbloom_output/nhanes_processed.csv
+MIMO_score_output/nhanes_processed.csv
 ```
 
-adds derived HeartBloom fields:
+adds derived MIMO_score fields:
 
 ```text
 pregnancy_history
@@ -68,6 +69,10 @@ systolic_bp_low / systolic_bp_mean / systolic_bp_high
 diastolic_bp_low / diastolic_bp_mean / diastolic_bp_high
 heart_rate_bpm_low / heart_rate_bpm_mean / heart_rate_bpm_high
 elevated_heart_rate
+phq9_score
+phq9_complete
+phq9_severity
+depression_phq9_moderate
 current_htn
 diabetes_hx
 obese
@@ -82,6 +87,7 @@ Useful for:
 building the clinical risk score
 testing how current BP, BMI, cholesterol, diabetes, gestational diabetes, and age contribute to a general CVD risk prototype
 including elevated heart rate as a low-weight supporting signal when average pulse is >100 bpm
+including PHQ-9 depression symptoms as a low-weight supporting signal when complete PHQ-9 score is >=10
 stratifying people into Low / Moderate / High risk
 ```
 
@@ -114,7 +120,7 @@ infant sleep practices
 intimate partner violence
 ```
 
-Useful for HeartBloom because these are postpartum context variables. They help answer:
+Useful for MIMO_score because these are postpartum context variables. They help answer:
 
 ```text
 Which maternal-health indicators vary by year/site?
@@ -122,7 +128,7 @@ What postpartum care gaps exist?
 What population-level factors may affect follow-up or risk management?
 ```
 
-Main limitation: PRAMS does not give you patient-level blood pressure, cholesterol, BMI, or genetic data in these public files. You should not use it to calculate individual HeartBloom risk scores.
+Main limitation: PRAMS does not give you patient-level blood pressure, cholesterol, BMI, or genetic data in these public files. You should not use it to calculate individual MIMO_score risk scores.
 
 **FinnGen**
 
@@ -194,7 +200,7 @@ FinnGen: GWAS endpoint case counts and phenotype definitions
 A good paper/product framing would be:
 
 ```text
-HeartBloom integrates:
+MIMO_score integrates:
 1. Clinical biomarker risk from NHANES-like variables
 2. Public-health postpartum context from PRAMS
 3. Genetic/biological support from FinnGen GWAS endpoints
@@ -217,7 +223,7 @@ We harmonized three public maternal-health data sources into a comparison framew
 For actual modeling:
 
 ```text
-heartbloom_output/nhanes_processed.csv
+MIMO_score_output/nhanes_processed.csv
 ```
 
 For database comparison:

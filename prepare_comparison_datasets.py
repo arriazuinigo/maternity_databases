@@ -14,7 +14,7 @@ from pathlib import Path
 import pandas as pd
 
 
-OUTPUT_DIR = Path("heartbloom_output")
+OUTPUT_DIR = Path("MIMO_score_output")
 NHANES_DIR = Path("nhanes")
 PRAMS_DIR = Path("prams")
 FINNGEN_DIR = Path("finngen")
@@ -83,6 +83,12 @@ def build_nhanes_comparison(
         elevated_hr_n = int(
             group.get("elevated_heart_rate", pd.Series(dtype=float)).fillna(0).sum()
         )
+        depression_n = int(
+            group.get("depression_phq9_moderate", pd.Series(dtype=float)).fillna(0).sum()
+        )
+        phq9_complete_n = int(
+            group.get("phq9_complete", pd.Series(dtype=float)).fillna(0).sum()
+        )
         recent_postpartum_n = int(
             group.get("recent_postpartum_12mo", pd.Series(dtype=float)).fillna(0).sum()
         )
@@ -112,6 +118,21 @@ def build_nhanes_comparison(
             ("Obesity", "prevalence", _percent(obese_n, total), "%", obese_n),
             ("Dyslipidemia", "prevalence", _percent(dyslipidemia_n, total), "%", dyslipidemia_n),
             ("Elevated heart rate >100 bpm", "prevalence", _percent(elevated_hr_n, total), "%", elevated_hr_n),
+            ("PHQ-9 complete", "prevalence", _percent(phq9_complete_n, total), "%", phq9_complete_n),
+            (
+                "PHQ-9 depression >=10",
+                "prevalence",
+                _percent(depression_n, total),
+                "%",
+                depression_n,
+            ),
+            (
+                "PHQ-9 score",
+                "mean",
+                round(group["phq9_score"].mean(), 2) if "phq9_score" in group.columns else None,
+                "score",
+                None,
+            ),
             ("Risk score", "mean", round(group["risk_score"].mean(), 2), "score", None),
             ("Age", "mean", round(group["RIDAGEYR"].mean(), 2), "years", None),
             ("BMI", "mean", round(group["BMXBMI"].mean(), 2), "kg/m2", None),
@@ -137,6 +158,7 @@ def build_nhanes_comparison(
                     "n_cases": n_cases,
                     "notes": (
                         "Derived from NHANES modules merged by SEQN. "
+                        "Depression is derived from DPQ/PHQ-9 when complete. "
                         "Preeclampsia and gestational hypertension history are unavailable "
                         "in the current NHANES extract."
                     ),
@@ -152,7 +174,7 @@ def build_nhanes_comparison(
                     "value": int(count),
                     "value_unit": "persons",
                     "n_cases": int(count),
-                    "notes": "HeartBloom risk tier derived in pipeline.",
+                    "notes": "MIMO_score risk tier derived in pipeline.",
                 }
             )
 
@@ -476,7 +498,7 @@ def main() -> None:
         "--output-dir",
         type=Path,
         default=OUTPUT_DIR,
-        help="Directory containing processed HeartBloom CSVs",
+        help="Directory containing processed MIMO_score CSVs",
     )
     args = parser.parse_args()
 

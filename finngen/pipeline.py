@@ -304,7 +304,7 @@ def build_finngen(
 
 
 def save_finngen(
-    output_dir: Path = Path("heartbloom_output"),
+    output_dir: Path = Path("MIMO_score_output"),
     raw_dir: Path = RAW_DIR,
     pvalue_threshold: float = 5e-8,
     top_n: int = 500,
@@ -342,7 +342,7 @@ def main() -> None:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("heartbloom_output"),
+        default=Path("MIMO_score_output"),
         help="Output directory",
     )
     parser.add_argument(

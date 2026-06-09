@@ -1,17 +1,17 @@
 {
-  "nhanes_input_rows": 2093,
+  "nhanes_input_rows": 8703,
   "prams_input_rows": 63055,
   "finngen_input_rows": 3,
-  "combined_rows": 65151,
+  "combined_rows": 71761,
   "rows_by_source": {
     "prams": 63055,
-    "nhanes": 2093,
+    "nhanes": 8703,
     "finngen": 3
   },
   "nhanes_risk_tiers": {
-    "Moderate": 1078,
-    "Low": 630,
-    "High": 385
+    "Moderate": 4312,
+    "Low": 2709,
+    "High": 1682
   },
   "prams_topics": {
     "Contraception - Postpartum": 26716,

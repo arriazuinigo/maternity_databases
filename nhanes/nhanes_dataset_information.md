@@ -2,7 +2,7 @@ Good question — and worth being precise about. The short answer is: **I chose 
 
 ---
 
-## What NHANES actually contains (relevant to HeartBloom)
+## What NHANES actually contains (relevant to MIMO_score)
 
 The 8 modules I used cover maybe **30–40% of the clinically useful variables.** Here's what exists and why I left it out:
 
@@ -56,7 +56,7 @@ The 8 modules I used cover maybe **30–40% of the clinically useful variables.*
 
 ### What the complete model should include
 
-Here's the honest prioritisation for HeartBloom:
+Here's the honest prioritisation for MIMO_score:
 
 | Priority | Module | Key variables | Clinical reason |
 |---|---|---|---|
@@ -78,7 +78,7 @@ Here's the honest prioritisation for HeartBloom:
 
 ### Practical recommendation
 
-For the **MVP risk score**, add at minimum smoking (SMQ) and kidney function (BIOPRO + ALB_CR) — both are in QRISK3 and both have strong mechanistic links to post-preeclampsia CVD. The renal module in particular is underused in postpartum care and would differentiate HeartBloom from generic cardiovascular apps.
+For the **MVP risk score**, add at minimum smoking (SMQ) and kidney function (BIOPRO + ALB_CR) — both are in QRISK3 and both have strong mechanistic links to post-preeclampsia CVD. The renal module in particular is underused in postpartum care and would differentiate MIMO_score from generic cardiovascular apps.
 
 Want me to update the pipeline with the full expanded variable set?
 

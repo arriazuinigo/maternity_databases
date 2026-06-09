@@ -1,4 +1,4 @@
-"""Fetch and clean PRAMS aggregate surveillance data for HeartBloom."""
+"""Fetch and clean PRAMS aggregate surveillance data for MIMO_score."""
 
 from __future__ import annotations
 
@@ -80,7 +80,7 @@ def _slug(text: str) -> str:
 
 
 def _download_file(url: str, path: Path) -> None:
-    response = requests.get(url, timeout=60, headers={"User-Agent": "HeartBloom-Research/1.0"})
+    response = requests.get(url, timeout=60, headers={"User-Agent": "MIMO_score-Research/1.0"})
     response.raise_for_status()
     path.write_bytes(response.content)
 
@@ -185,7 +185,7 @@ def fetch_prams(
                 PRAMS_API,
                 params=params,
                 timeout=30,
-                headers={"User-Agent": "HeartBloom-Research/1.0"},
+                headers={"User-Agent": "MIMO_score-Research/1.0"},
             )
             response.raise_for_status()
             batch = response.json()

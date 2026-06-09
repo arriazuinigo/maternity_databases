@@ -1,62 +1,170 @@
-Good, I have enough to build a comprehensive map. Let me now compile this into a structured overview.Here's a structured map of the public databases and datasets available for your use case, organized by access level and relevance.
+# MIMO_SCORE
 
----
+MIMO_SCORE is a prototype maternal cardiovascular risk score. The goal is to create an extra layer of logic on top of public pregnancy, postpartum, cardiovascular, mental-health, and genetic-risk data.
 
-**The scientific basis is solid.** Women with prior hypertensive disorders of pregnancy have an approximately 2–4-fold increased risk of CVDs, with the risk of hypertension peaking during the first 5 years postpartum (RR 5.34). This gives HeartBloom a well-evidenced clinical foundation. The main challenge isn't finding data — it's that most datasets are access-controlled for privacy reasons, requiring institutional affiliation or data use agreements.Here's what matters for each tier:
+This repository does not claim that one public database alone contains the full clinical truth for postpartum cardiovascular disease. Instead, it uses each datasource for the part it can support:
 
-**Tier 1 — immediate access.** NHANES is your fastest entry point: downloadable from cdc.gov, contains pregnancy history alongside lipid panels, blood pressure, and BMI measured years later — ideal for exploratory modelling. MIMIC-IV on PhysioNet requires only a free CITI training certification (takes a few days) and gives you real ICU-level clinical data including obstetric admissions. FinnGen also publishes GWAS summary statistics freely online, covering preeclampsia and gestational hypertension phenotypes — useful for genetic risk score research.
+- NHANES gives person-level cardiovascular measurements.
+- PRAMS gives population-level pregnancy and postpartum surveillance indicators.
+- FinnGen gives genetic endpoint context for hypertensive disorders of pregnancy.
+- Scientific literature provides the clinical rationale connecting pregnancy complications, postpartum risk, and later cardiovascular disease.
 
-**Tier 2 — most valuable, but requires institutional backing.** The gold standard for your product is nuMoM2b-HHS. It prospectively followed 10,038 nulliparous women from their first trimester through 2–7 years postpartum, with detailed clinical and biospecimen data, and was specifically designed to link pregnancy outcomes to longer-term cardiovascular health — essentially a dataset purpose-built for what HeartBloom does. UK Biobank used linked EHR data from 1997–2016 to create a cohort of 1.3 million women with nearly 1.9 million completed pregnancies and followed cardiovascular outcomes across 12 subtypes — massive statistical power. Both require a data use agreement and institutional affiliation, which is the real barrier.
+The current implementation writes outputs to `MIMO_score_output/` and keeps the runnable pipeline name as `MIMO_score_cdc_pipeline.py`.
 
-**Tier 3 — usable without raw data access.** Published tables from JACC, Circulation, and BMJ give you the hazard ratios, incidence rates, and confidence intervals needed to build and calibrate a risk stratification model without touching individual patient records. For example, the Nurses' Health Study II found women with HDP in their first pregnancy had a 63% higher CVD rate, with the increase higher for preeclampsia (HR 1.72) than gestational hypertension (HR 1.41), and established that traditional CVD risk factors account for 57–84% of the elevated risk — that's the quantitative backbone for a scoring model.
+## 1. What MIMO_SCORE Measures
 
-**Pragmatic recommendation for HeartBloom.** For the MVP, you don't need raw cohort data. You can build the risk stratification engine by calibrating QRISK3 (already validated, openly described) against published incidence data, then integrate with hospital EHR systems via FHIR APIs to pull the clinical inputs at delivery. The hospital data becomes your prospective dataset over time. The public databases are most valuable for validating the model and writing the white paper that gets hospitals to trust it.
+MIMO_SCORE is currently implemented as a rule-based risk index for adult female NHANES respondents with pregnancy history. It combines measurable risk factors that are relevant to future cardiovascular risk:
 
+| Element | Current data source | Meaning in the score |
+|---|---|---|
+| Current hypertension | NHANES blood pressure and medication fields | Adds risk when systolic BP is >=130, diastolic BP is >=80, or hypertension medication is reported |
+| Diabetes history | NHANES diabetes questionnaire | Adds risk for reported diabetes |
+| Gestational diabetes history | NHANES reproductive questionnaire | Adds risk for diabetes during pregnancy |
+| Obesity | NHANES body measurements | Adds risk when BMI is >=30 |
+| Dyslipidemia | NHANES total cholesterol and HDL | Adds risk when total cholesterol is high or HDL is low |
+| Depression symptoms | NHANES PHQ-9 / DPQ module | Adds risk when PHQ-9 score is >=10 |
+| Heart rate | NHANES pulse measurements | Adds risk when mean heart rate is >100 bpm |
+| Age | NHANES demographics | Adds risk for older age groups |
 
-CDC is on the sandbox network blocklist, so live downloads won't work here. The code itself is fully correct — it just needs to run on your machine. Let me build the complete toolkit now.All logic validated. Now writing the complete production toolkit:Everything passes. Let me present the file:Here's what the script does and how to run it.
+Important limitation: public NHANES, in the modules currently extracted here, does not directly identify preeclampsia or gestational hypertension history at the person level. Those concepts are still scientifically central to the MIMO_SCORE project, but they are represented through PRAMS aggregate indicators, FinnGen endpoints, and literature rather than direct NHANES patient-level flags.
 
-**Install once:**
+## 2. Datasources
+
+### NHANES
+
+NHANES is the main person-level modeling dataset in this repository. It is used because it contains individual respondent records that can be merged by `SEQN`.
+
+Current extracted NHANES information includes:
+
+- Demographics and age
+- Pregnancy history
+- Gestational diabetes history
+- Blood pressure measurements
+- Blood pressure medication questionnaire fields
+- Heart rate / pulse
+- BMI and waist measurements
+- Total cholesterol and HDL cholesterol
+- Diabetes history
+- PHQ-9 depression symptom fields
+
+Current processed file:
+
+- `MIMO_score_output/nhanes_processed.csv`
+
+Current NHANES modeling population:
+
+- 8,703 adult female respondents with pregnancy history
+- 8,610 with complete PHQ-9 scoring
+- 248 marked as recent postpartum <=12 months
+
+### PRAMS
+
+PRAMS is used as an aggregate surveillance datasource. It does not provide the same kind of person-level rows as NHANES in this project, so it should not be merged as if it were patient data.
+
+PRAMS is useful for:
+
+- Pregnancy and postpartum population indicators
+- State or surveillance-site level prevalence patterns
+- Topics such as maternal morbidity, pregnancy history, mental health, tobacco use, and postpartum care
+- Context around hypertensive disorders and postpartum maternal health at the population level
+
+Current processed file:
+
+- `MIMO_score_output/prams_processed.csv`
+
+Current PRAMS extract:
+
+- 63,055 cardiovascular, pregnancy, postpartum, mental-health, or related indicator rows
+
+### FinnGen
+
+FinnGen is used for genetic endpoint context, especially hypertensive disorders of pregnancy. It is not currently a person-level clinical dataset in this pipeline.
+
+Current FinnGen endpoints tracked:
+
+- Pre-eclampsia
+- Gestational pregnancy-induced hypertension
+- Pre-eclampsia or eclampsia
+
+Current processed file:
+
+- `MIMO_score_output/finngen_processed.csv`
+
+Current FinnGen extract:
+
+- 3 endpoint metadata rows
+- 0 local variant rows, unless downloaded FinnGen summary-stat files are placed in `finngen/raw/`
+
+## 3. Current Score Distribution
+
+The current MIMO_SCORE prototype was generated on the NHANES person-level dataset.
+
+| Risk tier | Count | Percent |
+|---|---:|---:|
+| Low | 2,709 | 31.1% |
+| Moderate | 4,312 | 49.5% |
+| High | 1,682 | 19.3% |
+
+Score summary:
+
+- Rows scored: 8,703
+- Score range: 0 to 9
+- Mean score: 3.69
+- Score recalculation mismatches: 0
+
+Population marker averages:
+
+- Mean systolic BP: 123.8 mmHg
+- Mean diastolic BP: 72.28 mmHg
+- Mean heart rate: 72.4 bpm
+- Mean PHQ-9 score: 3.9
+
+Depression and heart-rate effects:
+
+- PHQ-9 depression >=10 added 1 point for 1,001 respondents.
+- Depression changed risk tier for 353 respondents.
+- Heart rate >100 bpm added 1 point for 120 respondents.
+- Heart rate changed risk tier for 45 respondents.
+
+Generated analysis files:
+
+- `MIMO_score_output/risk_analysis/risk_population_analysis.md`
+- `MIMO_score_output/risk_analysis/risk_population_summary.json`
+- `MIMO_score_output/risk_analysis/risk_population_overview.png`
+- `MIMO_score_output/risk_analysis/risk_factor_impact.png`
+- `MIMO_score_output/risk_analysis/risk_score_composition_by_tier.png`
+- `MIMO_score_output/risk_analysis/vitals_by_risk_tier.png`
+- `MIMO_score_output/risk_analysis/risk_marker_correlation_heatmap.png`
+- `MIMO_score_output/risk_analysis/heart_rate_score_effect.png`
+- `MIMO_score_output/risk_analysis/depression_score_effect.png`
+
+## Run The Project
+
+Install dependencies:
+
 ```bash
-pip install pyreadstat pandas numpy scipy matplotlib requests
+/usr/local/bin/python3 -m pip install -r requirements.txt
 ```
 
-**Run:**
-```bash
-# Both sources (default)
-python heartbloom_cdc_pipeline.py
+Run the full extraction:
 
-# NHANES only, two cycles
-python heartbloom_cdc_pipeline.py --source nhanes --cycles 2017-2018 2015-2016
-
-# PRAMS only
-python heartbloom_cdc_pipeline.py --source prams
+```bash---
+/usr/local/bin/python3 MIMO_score_cdc_pipeline.py --source both --cycles "2015-2016" "2017-2018" "2017-March 2020" "2021-2023"
 ```
 
-All outputs go into a `heartbloom_output/` folder created automatically.
+Regenerate analysis, combined files, comparison files, and images:
 
----
+```bash
+/usr/local/bin/python3 analysis.py
+/usr/local/bin/python3 combine_datasources.py
+/usr/local/bin/python3 prepare_comparison_datasets.py
+/usr/local/bin/python3 my_info/risk_score_population_analysis.py
+```
 
-**What each section does:**
+For the detailed run guide, see `my_info/run_guide.md`.
 
-**NHANES** — downloads 8 XPT modules (demographics, reproductive history, blood pressure questionnaire + measurements, total cholesterol, HDL, diabetes, anthropometry), merges them on `SEQN`, filters to female respondents with a pregnancy history, then derives:
-- Binary flags: `preeclampsia_hx`, `gest_htn_hx`, `gest_dm_hx`, `hdp_any`, `current_htn`, `diabetes_hx`, `obese`, `dyslipidemia`
-- Averaged BP across readings (consistent with clinical protocol)
-- The HeartBloom composite risk score with additive evidence-based weights (preeclampsia = 3 pts, gestational HTN = 2, current HTN = 2, etc.)
+## Interpretation
 
-**PRAMS** — hits the CDC Socrata API with automatic pagination, filters to cardiovascular-relevant topics (hypertension, preeclampsia, postpartum, etc.), and produces a state-by-state prevalence table plus time trend.
+MIMO_SCORE should be interpreted as an exploratory scoring layer, not a validated clinical diagnostic tool. The current logic is useful for understanding how public data can support risk stratification, which variables move people between risk tiers, and where future clinical datasets would improve the model.
 
-**Batch scorer** — standalone function `score_patients()` that takes a list of patient dicts and returns risk tier (Low / Moderate / High) plus a follow-up interval recommendation in months. This is the engine you'd wire into the HeartBloom hospital-facing API.
-
-**Outputs saved:**
-
-| File | Content |
-|---|---|
-| `nhanes_processed.csv` | Full cleaned NHANES dataset |
-| `nhanes_high_risk.csv` | High-risk subset only |
-| `prams_processed.csv` | PRAMS cardiovascular indicators |
-| `scored_patients_demo.csv` | Batch scorer demo results |
-| `pipeline_summary.json` | Stats summary for both sources |
-| `nhanes_dashboard.png` | 4-panel chart (risk tiers, SBP, score dist., HDP by age) |
-| `prams_trend.png` | Prevalence trend over years |
-
-The NHANES cycle structure is already set up for 2015–2016 and 2017–2018 — adding pre-2015 cycles requires only adding their URLs to the `NHANES_CYCLES` dict at the top.
+The next scientifically important step is validation against a datasource that contains true longitudinal cardiovascular outcomes or clinically confirmed hypertensive disorders of pregnancy at the patient level.

@@ -1,0 +1,52 @@
+{
+  "rows": 8703,
+  "risk_score_min": 0,
+  "risk_score_mean": 3.69,
+  "risk_score_max": 9,
+  "risk_tier_counts": {
+    "Low": 2709,
+    "Moderate": 4312,
+    "High": 1682
+  },
+  "risk_tier_pct": {
+    "Low": 31.1,
+    "Moderate": 49.5,
+    "High": 19.3
+  },
+  "mean_systolic_bp": 123.8,
+  "mean_diastolic_bp": 72.28,
+  "mean_heart_rate_bpm": 72.4,
+  "mean_phq9_score": 3.9,
+  "phq9_complete_rows": 8610,
+  "depression_phq9_moderate_rows": 1001,
+  "depression_points_added": 1001,
+  "risk_tier_changes_due_to_depression": 353,
+  "depression_tier_transitions": [
+    {
+      "risk_tier_without_depression": "Low",
+      "risk_tier": "Moderate",
+      "count": 137
+    },
+    {
+      "risk_tier_without_depression": "Moderate",
+      "risk_tier": "High",
+      "count": 216
+    }
+  ],
+  "elevated_heart_rate_rows": 120,
+  "heart_rate_points_added": 120,
+  "risk_tier_changes_due_to_heart_rate": 45,
+  "heart_rate_tier_transitions": [
+    {
+      "risk_tier_without_heart_rate": "Low",
+      "risk_tier": "Moderate",
+      "count": 17
+    },
+    {
+      "risk_tier_without_heart_rate": "Moderate",
+      "risk_tier": "High",
+      "count": 28
+    }
+  ],
+  "score_recalculation_mismatches": 0
+}

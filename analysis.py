@@ -1,4 +1,4 @@
-"""Analysis, scoring, and reporting helpers for HeartBloom datasets."""
+"""Analysis, scoring, and reporting helpers for MIMO_score datasets."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ except ImportError:
 
 def score_patients(patients: list[dict]) -> pd.DataFrame:
     """
-    Apply the HeartBloom risk score to a list of patient dictionaries.
+    Apply the MIMO_score risk score to a list of patient dictionaries.
 
     Returns a DataFrame with risk_score, risk_tier, and followup_months.
     """
@@ -43,6 +43,9 @@ def score_patients(patients: list[dict]) -> pd.DataFrame:
             score += 2
 
         if patient.get("diabetes_hx"):
+            score += 1
+
+        if patient.get("depression_phq9_moderate") or patient.get("depression_hx"):
             score += 1
 
         bmi = patient.get("bmi") or patient.get("BMXBMI")
@@ -92,6 +95,16 @@ def analyse_nhanes(df: pd.DataFrame) -> dict:
     diabetes_n = df["diabetes_hx"].sum() if "diabetes_hx" in df.columns else 0
     obese_n = df["obese"].sum() if "obese" in df.columns else 0
     dyslipidemia_n = df["dyslipidemia"].sum() if "dyslipidemia" in df.columns else 0
+    depression_n = (
+        df["depression_phq9_moderate"].fillna(0).sum()
+        if "depression_phq9_moderate" in df.columns
+        else 0
+    )
+    phq9_complete_n = (
+        df["phq9_complete"].fillna(0).sum()
+        if "phq9_complete" in df.columns
+        else 0
+    )
     elevated_hr_n = (
         df["elevated_heart_rate"].sum()
         if "elevated_heart_rate" in df.columns
@@ -111,6 +124,7 @@ def analyse_nhanes(df: pd.DataFrame) -> dict:
         "LBXTC",
         "LBDHDD",
         "BMXBMI",
+        "phq9_score",
         "risk_score",
     ]
     present = [marker for marker in markers if marker in df.columns]
@@ -134,6 +148,11 @@ def analyse_nhanes(df: pd.DataFrame) -> dict:
         "obese_pct": round(obese_n / total * 100, 1) if total else 0,
         "dyslipidemia_n": int(dyslipidemia_n),
         "dyslipidemia_pct": round(dyslipidemia_n / total * 100, 1) if total else 0,
+        "phq9_complete_n": int(phq9_complete_n),
+        "phq9_complete_pct": round(phq9_complete_n / total * 100, 1) if total else 0,
+        "depression_phq9_moderate_n": int(depression_n),
+        "depression_phq9_moderate_pct": round(depression_n / total * 100, 1) if total else 0,
+        "mean_phq9_score": round(df["phq9_score"].mean(), 2) if "phq9_score" in df.columns else None,
         "elevated_heart_rate_n": int(elevated_hr_n),
         "elevated_heart_rate_pct": round(elevated_hr_n / total * 100, 1) if total else 0,
         "hdp_history_available": False,
@@ -218,7 +237,7 @@ def plot_nhanes(df: pd.DataFrame, out_dir: Path) -> None:
     palette = {"Low": "#1D9E75", "Moderate": "#EF9F27", "High": "#D85A30"}
     fig, axes = plt.subplots(2, 2, figsize=(12, 9))
     fig.suptitle(
-        "HeartBloom - NHANES Pregnancy History CV Risk Dashboard",
+        "MIMO_score - NHANES Pregnancy History CV Risk Dashboard",
         fontsize=14,
         fontweight="bold",
         y=0.98,
@@ -264,7 +283,7 @@ def plot_nhanes(df: pd.DataFrame, out_dir: Path) -> None:
     )
     ax.axvline(2.5, color="#1D9E75", linestyle="--", linewidth=1, label="Low/Moderate")
     ax.axvline(5.5, color="#EF9F27", linestyle="--", linewidth=1, label="Moderate/High")
-    ax.set_title("HeartBloom risk score distribution")
+    ax.set_title("MIMO_score risk score distribution")
     ax.set_xlabel("Score")
     ax.set_ylabel("Count")
     ax.legend(fontsize=8)
@@ -332,6 +351,7 @@ def demo_patients() -> list[dict]:
             "bmi": 27,
             "total_cholesterol": 220,
             "hdl_cholesterol": 48,
+            "depression_phq9_moderate": True,
         },
         {
             "id": "P002",
@@ -369,7 +389,7 @@ def demo_patients() -> list[dict]:
 
 
 def analyse_processed_outputs(
-    output_dir: Path = Path("heartbloom_output"),
+    output_dir: Path = Path("MIMO_score_output"),
     no_plots: bool = False,
 ) -> dict:
     """Analyze processed datasource CSVs already present on disk."""
@@ -408,11 +428,11 @@ def analyse_processed_outputs(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Analyze processed HeartBloom outputs")
+    parser = argparse.ArgumentParser(description="Analyze processed MIMO_score outputs")
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("heartbloom_output"),
+        default=Path("MIMO_score_output"),
         help="Directory containing processed datasource CSVs",
     )
     parser.add_argument("--no-plots", action="store_true", help="Skip chart generation")

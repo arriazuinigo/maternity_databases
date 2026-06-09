@@ -1,64 +1,74 @@
 {
   "nhanes": {
-    "total_adult_women_with_pregnancy_hx": 2093,
-    "recent_postpartum_12mo_n": 67,
-    "recent_postpartum_12mo_pct": 3.2,
-    "gest_dm_n": 176,
-    "gest_dm_pct": 8.4,
-    "current_htn_n": 1149,
-    "current_htn_pct": 54.9,
-    "diabetes_n": 311,
-    "diabetes_pct": 14.9,
-    "obese_n": 964,
-    "obese_pct": 46.1,
-    "dyslipidemia_n": 841,
+    "total_adult_women_with_pregnancy_hx": 8703,
+    "recent_postpartum_12mo_n": 248,
+    "recent_postpartum_12mo_pct": 2.8,
+    "gest_dm_n": 650,
+    "gest_dm_pct": 7.5,
+    "current_htn_n": 4429,
+    "current_htn_pct": 50.9,
+    "diabetes_n": 1234,
+    "diabetes_pct": 14.2,
+    "obese_n": 4072,
+    "obese_pct": 46.8,
+    "dyslipidemia_n": 3499,
     "dyslipidemia_pct": 40.2,
-    "elevated_heart_rate_n": 19,
-    "elevated_heart_rate_pct": 0.9,
+    "phq9_complete_n": 8610,
+    "phq9_complete_pct": 98.9,
+    "depression_phq9_moderate_n": 1001,
+    "depression_phq9_moderate_pct": 11.5,
+    "mean_phq9_score": 3.9,
+    "elevated_heart_rate_n": 120,
+    "elevated_heart_rate_pct": 1.4,
     "hdp_history_available": false,
     "preeclampsia_available": false,
     "gest_htn_available": false,
     "hdp_note": "Preeclampsia and gestational hypertension history are not directly available in the current public NHANES extract.",
     "risk_tier_counts": {
-      "Moderate": 1078,
-      "Low": 630,
-      "High": 385
+      "Moderate": 4312,
+      "Low": 2709,
+      "High": 1682
     },
     "mean_markers_by_risk_tier": {
       "mean_sbp": {
-        "High": 140.3,
-        "Low": 109.49,
-        "Moderate": 132.77
+        "High": 135.97,
+        "Low": 108.5,
+        "Moderate": 128.4
       },
       "mean_dbp": {
-        "High": 72.57,
-        "Low": 66.53,
-        "Moderate": 73.92
+        "High": 75.19,
+        "Low": 67.03,
+        "Moderate": 74.34
       },
       "heart_rate_bpm_mean": {
-        "High": 72.35,
-        "Low": 72.45,
-        "Moderate": 72.07
+        "High": 73.67,
+        "Low": 72.42,
+        "Moderate": 71.9
       },
       "LBXTC": {
-        "High": 192.14,
-        "Low": 181.24,
-        "Moderate": 200.39
+        "High": 194.25,
+        "Low": 181.69,
+        "Moderate": 198.62
       },
       "LBDHDD": {
-        "High": 49.23,
-        "Low": 59.68,
-        "Moderate": 58.73
+        "High": 50.31,
+        "Low": 60.59,
+        "Moderate": 58.68
       },
       "BMXBMI": {
-        "High": 36.25,
-        "Low": 27.9,
-        "Moderate": 30.3
+        "High": 35.74,
+        "Low": 27.34,
+        "Moderate": 30.94
+      },
+      "phq9_score": {
+        "High": 5.92,
+        "Low": 2.98,
+        "Moderate": 3.68
       },
       "risk_score": {
-        "High": 6.29,
-        "Low": 1.36,
-        "Moderate": 4.15
+        "High": 6.39,
+        "Low": 1.34,
+        "Moderate": 4.11
       }
     }
   },

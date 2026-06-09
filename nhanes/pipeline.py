@@ -1,4 +1,4 @@
-"""Download, merge, and clean NHANES data for HeartBloom."""
+"""Download, merge, and clean NHANES data for MIMO_score."""
 
 from __future__ import annotations
 
@@ -23,6 +23,7 @@ NHANES_CYCLES = {
         "hdl": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/HDL_J.xpt",
         "diq": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DIQ_J.xpt",
         "bmx": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BMX_J.xpt",
+        "dpq": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DPQ_J.xpt",
     },
     "2015-2016": {
         "demo": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/DEMO_I.xpt",
@@ -33,6 +34,7 @@ NHANES_CYCLES = {
         "hdl": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/HDL_I.xpt",
         "diq": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/DIQ_I.xpt",
         "bmx": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/BMX_I.xpt",
+        "dpq": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/DPQ_I.xpt",
     },
     "2017-March 2020": {
         "demo": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_DEMO.xpt",
@@ -43,6 +45,7 @@ NHANES_CYCLES = {
         "hdl": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_HDL.xpt",
         "diq": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_DIQ.xpt",
         "bmx": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_BMX.xpt",
+        "dpq": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_DPQ.xpt",
     },
     "2021-2023": {
         "demo": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DEMO_L.xpt",
@@ -53,6 +56,7 @@ NHANES_CYCLES = {
         "hdl": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/HDL_L.xpt",
         "diq": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DIQ_L.xpt",
         "bmx": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BMX_L.xpt",
+        "dpq": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DPQ_L.xpt",
     },
 }
 
@@ -119,6 +123,19 @@ NHANES_KEEP = {
     "hdl": ["SEQN", "LBDHDD"],
     "diq": ["SEQN", "DIQ010"],
     "bmx": ["SEQN", "BMXBMI", "BMXWAIST"],
+    "dpq": [
+        "SEQN",
+        "DPQ010",
+        "DPQ020",
+        "DPQ030",
+        "DPQ040",
+        "DPQ050",
+        "DPQ060",
+        "DPQ070",
+        "DPQ080",
+        "DPQ090",
+        "DPQ100",
+    ],
 }
 
 NHANES_MISSING = [7, 9, 77, 99, 777, 999]
@@ -132,7 +149,7 @@ def _fetch_xpt(url: str, retries: int = 3) -> Optional[pd.DataFrame]:
             response = requests.get(
                 url,
                 timeout=60,
-                headers={"User-Agent": "HeartBloom-Research/1.0"},
+                headers={"User-Agent": "MIMO_score-Research/1.0"},
             )
             response.raise_for_status()
             with tempfile.NamedTemporaryFile(suffix=".XPT") as tmp:
@@ -252,6 +269,40 @@ def _measurement_summary(df: pd.DataFrame, cols: list[str], prefix: str) -> None
     df[f"{prefix}_high"] = values.max(axis=1)
 
 
+def _derive_phq9(df: pd.DataFrame) -> None:
+    """Derive PHQ-9 depression score fields from NHANES DPQ items."""
+    item_cols = [
+        "DPQ010",
+        "DPQ020",
+        "DPQ030",
+        "DPQ040",
+        "DPQ050",
+        "DPQ060",
+        "DPQ070",
+        "DPQ080",
+        "DPQ090",
+    ]
+    present = _present_cols(df, item_cols)
+    if len(present) < len(item_cols):
+        df["phq9_score"] = np.nan
+        df["phq9_complete"] = 0
+        df["phq9_severity"] = pd.NA
+        df["depression_phq9_moderate"] = pd.Series(pd.NA, index=df.index, dtype="Int64")
+        return
+
+    item_values = df[item_cols]
+    complete = item_values.notna().all(axis=1)
+    df["phq9_complete"] = complete.astype("Int64")
+    df["phq9_score"] = item_values.sum(axis=1).where(complete)
+    df["depression_phq9_moderate"] = (df["phq9_score"] >= 10).astype("Int64")
+    df.loc[df["phq9_score"].isna(), "depression_phq9_moderate"] = pd.NA
+    df["phq9_severity"] = pd.cut(
+        df["phq9_score"],
+        bins=[-1, 4, 9, 14, 19, 27],
+        labels=["minimal", "mild", "moderate", "moderately_severe", "severe"],
+    )
+
+
 def build_nhanes(cycles: list[str] | None = None) -> pd.DataFrame:
     """
     Download, merge, and clean NHANES data for the requested cycles.
@@ -282,7 +333,7 @@ def build_nhanes(cycles: list[str] | None = None) -> pd.DataFrame:
             continue
 
         merged = frames["demo"]
-        for module in ["repro", "bpq", "bpx", "tchol", "hdl", "diq", "bmx"]:
+        for module in ["repro", "bpq", "bpx", "tchol", "hdl", "diq", "bmx", "dpq"]:
             if module in frames:
                 merged = merged.merge(frames[module], on="SEQN", how="left")
 
@@ -357,6 +408,7 @@ def build_nhanes(cycles: list[str] | None = None) -> pd.DataFrame:
         (df.get("LBXTC", pd.Series(dtype=float)) >= 240)
         | (df.get("LBDHDD", pd.Series(dtype=float)) < 50)
     ).astype(int)
+    _derive_phq9(df)
 
     df["risk_score"] = (
         df["current_htn"] * 2
@@ -365,6 +417,7 @@ def build_nhanes(cycles: list[str] | None = None) -> pd.DataFrame:
         + df["dyslipidemia"] * 1
         + df["obese"] * 1
         + df["elevated_heart_rate"] * 1
+        + df["depression_phq9_moderate"].fillna(0).astype(int) * 1
         + (df["RIDAGEYR"].between(35, 44)).astype(int) * 1
         + (df["RIDAGEYR"] >= 45).astype(int) * 2
     )

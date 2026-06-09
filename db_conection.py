@@ -1,4 +1,4 @@
-"""HeartBloom CDC data pipeline coordinator.
+"""MIMO_score CDC data pipeline coordinator.
 
 This file keeps the original entrypoint working while the implementation lives
 in datasource-specific packages:
@@ -30,7 +30,7 @@ from nhanes import build_nhanes, export_nhanes_raw_csv
 from prams import export_prams_raw_csv, fetch_prams
 
 
-OUT = Path("heartbloom_output")
+OUT = Path("MIMO_score_output")
 OUT.mkdir(exist_ok=True)
 
 
@@ -82,6 +82,10 @@ def run_nhanes(cycles: list[str], no_plots: bool = False) -> tuple[object, dict]
     print(f"  Current hypertension         : {stats['current_htn_n']:,} ({stats['current_htn_pct']}%)")
     print(f"  Obesity                      : {stats['obese_n']:,} ({stats['obese_pct']}%)")
     print(f"  Dyslipidemia                 : {stats['dyslipidemia_n']:,} ({stats['dyslipidemia_pct']}%)")
+    print(
+        f"  PHQ-9 depression >=10        : "
+        f"{stats['depression_phq9_moderate_n']:,} ({stats['depression_phq9_moderate_pct']}%)"
+    )
     print(
         f"  Elevated heart rate >100 bpm : "
         f"{stats['elevated_heart_rate_n']:,} ({stats['elevated_heart_rate_pct']}%)"
@@ -167,15 +171,15 @@ def run_finngen(
 
 
 def run_demo_scorer() -> None:
-    """Run the HeartBloom batch scorer demo."""
-    print("\n-- HeartBloom Batch Scorer (demo) --")
+    """Run the MIMO_score batch scorer demo."""
+    print("\n-- MIMO_score Batch Scorer (demo) --")
     scored = score_patients(demo_patients())
     print(scored[["id", "age", "risk_score", "risk_tier", "followup_months"]].to_string(index=False))
     scored.to_csv(OUT / "scored_patients_demo.csv", index=False)
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="HeartBloom CDC data pipeline")
+    parser = argparse.ArgumentParser(description="MIMO_score CDC data pipeline")
     parser.add_argument(
         "--source",
         choices=["nhanes", "prams", "finngen", "both"],
@@ -241,7 +245,7 @@ def main() -> None:
     args = parser.parse_args()
 
     print("=" * 60)
-    print("  HeartBloom CDC Data Pipeline")
+    print("  MIMO_score CDC Data Pipeline")
     print("=" * 60)
 
     if args.export_raw or args.raw_only:

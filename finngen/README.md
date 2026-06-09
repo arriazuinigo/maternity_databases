@@ -6,7 +6,7 @@ This folder tracks FinnGen GWAS summary-stat endpoints relevant to hypertensive 
 - `O15_GESTAT_HYPERT` - Gestational pregnancy-induced hypertension
 - `O15_PRE_OR_ECLAMPSIA` - Pre-eclampsia or eclampsia
 
-FinnGen public GWAS results are free to access, but summary-stat download instructions are sent after completing the FinnGen access form. Use the endpoint browser/Risteys links in `heartbloom_output/finngen_endpoint_manifest.csv` to inspect endpoints, then place downloaded `.gz` or `.tsv.gz` files in `finngen/raw/`.
+FinnGen public GWAS results are free to access, but summary-stat download instructions are sent after completing the FinnGen access form. Use the endpoint browser/Risteys links in `MIMO_score_output/finngen_endpoint_manifest.csv` to inspect endpoints, then place downloaded `.gz` or `.tsv.gz` files in `finngen/raw/`.
 
 Run:
 
@@ -16,9 +16,9 @@ Run:
 
 Outputs:
 
-- `heartbloom_output/finngen_endpoint_manifest.csv`
-- `heartbloom_output/finngen_processed.csv`
-- `heartbloom_output/finngen_summary.json`
+- `MIMO_score_output/finngen_endpoint_manifest.csv`
+- `MIMO_score_output/finngen_processed.csv`
+- `MIMO_score_output/finngen_summary.json`
 
 If raw summary-stat files are present, `finngen_processed.csv` stores top/significant variants. If not, it stores endpoint metadata so the datasource can still be recombined with the rest of the project.
 
