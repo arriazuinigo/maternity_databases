@@ -4,3 +4,4 @@ requests
 pyreadstat
 matplotlib
 openpyxl
+pillow
